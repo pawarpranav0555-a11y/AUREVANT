@@ -13,7 +13,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-<header><a class="logo" href="index.html">BRAND<span>STAGE</span></a></header>
+<header><a class="logo" href="index.html">AUREVANT</a></header>
 <main>
 <div class="eyebrow">Advertiser portal · Secure account access</div>
 <h1>Put your brand on the global stage.</h1>
@@ -23,7 +23,7 @@
 <form id="authForm">
 <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required maxlength="254"></div>
 <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="new-password" required minlength="8" maxlength="72"></div>
-<button class="primary" id="authButton" type="submit">Create advertiser account</button>
+<button class="primary" id="authButton" type="submit">Create advertiser account</button>\n<p class="muted" id="forgotWrap"><a href="#" id="forgotPassword">Forgot your password?</a></p>
 <p class="muted" id="authHint">Use an email address you can verify. Email confirmation may be required before sign-in.</p>
 </form>
 <div id="brandSection" class="hidden">
@@ -56,7 +56,7 @@
  function setMode(next){mode=next;$('signupTab').classList.toggle('active',mode==='signup');$('loginTab').classList.toggle('active',mode==='login');$('authButton').textContent=mode==='signup'?'Create advertiser account':'Sign in';$('password').autocomplete=mode==='signup'?'new-password':'current-password';$('authHint').textContent=mode==='signup'?'Use an email address you can verify. Email confirmation may be required before sign-in.':'Sign in with your verified advertiser account.';$('message').style.display='none'}
  $('signupTab').addEventListener('click',()=>setMode('signup'));$('loginTab').addEventListener('click',()=>setMode('login'));
  async function refreshSession(){const {data}=await client.auth.getSession();if(data.session){$('authForm').classList.add('hidden');$('brandSection').classList.remove('hidden')}else{$('authForm').classList.remove('hidden');$('brandSection').classList.add('hidden')}}
- $('authForm').addEventListener('submit',async e=>{e.preventDefault();const button=$('authButton');button.disabled=true;try{const email=$('email').value.trim(),password=$('password').value;let result;if(mode==='signup'){result=await client.auth.signUp({email,password});if(result.error)throw result.error;if(result.data.session){await refreshSession();message('Account created and signed in. You can now submit your brand.')}else{message('Account created. Check your email for the confirmation link, then return here and sign in.')}}else{result=await client.auth.signInWithPassword({email,password});if(result.error)throw result.error;await refreshSession();message('You are signed in. Submit your brand details below.')}}catch(err){message(err.message||'Unable to complete account request.',true)}finally{button.disabled=false}});
+ $('forgotPassword').addEventListener('click',async e=>{e.preventDefault();const email=$('email').value.trim();if(!email){message('Enter your account email address first, then choose Forgot your password.');$('email').focus();return}try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/advertiser.html'});if(error)throw error;message('If an account exists for that address, a password reset link has been sent. Check your inbox and spam folder.')}catch(err){message(err.message||'Unable to request a password reset.',true)}});\n $('authForm').addEventListener('submit',async e=>{e.preventDefault();const button=$('authButton');button.disabled=true;try{const email=$('email').value.trim(),password=$('password').value;let result;if(mode==='signup'){result=await client.auth.signUp({email,password});if(result.error)throw result.error;if(result.data.session){await refreshSession();message('Account created and signed in. You can now submit your brand.')}else{message('Account created. Check your email for the confirmation link, then return here and sign in.')}}else{result=await client.auth.signInWithPassword({email,password});if(result.error)throw result.error;await refreshSession();message('You are signed in. Submit your brand details below.')}}catch(err){message(err.message||'Unable to complete account request.',true)}finally{button.disabled=false}});
  $('brandForm').addEventListener('submit',async e=>{e.preventDefault();const button=e.submitter;button.disabled=true;try{const {data,error}=await client.rpc('register_advertiser_brand',{p_display_name:$('brandName').value.trim(),p_legal_name:$('legalName').value.trim()||null,p_official_website:$('website').value.trim()||null,p_category:$('category').value.trim()||null,p_country_code:$('country').value.trim().toUpperCase()||null});if(error)throw error;$('brandForm').reset();message('Brand submitted successfully. Reference: '+data+'. Status: Pending verification. Our team must approve it before it appears publicly.')}catch(err){message(err.message||'Brand submission failed. Please try again.',true)}finally{button.disabled=false}});
  client.auth.onAuthStateChange((_event,session)=>{if(session)refreshSession()});refreshSession();
 })();
