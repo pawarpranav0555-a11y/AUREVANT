@@ -28,7 +28,7 @@
 <div class="field full"><label for="message">Key message</label><textarea id="message" maxlength="1000" placeholder="What should people remember about this brand or offer?"></textarea></div>
 <div class="field full"><label for="notes">Campaign notes</label><textarea id="notes" maxlength="5000" placeholder="Creative direction, deliverables, timing, references and internal notes"></textarea></div>
 </div><div class="actions"><button class="btn primary" type="submit" data-status="draft">Save draft</button><button class="btn" type="submit" data-status="submitted_for_review">Submit for review</button></div></form>
-<div class="notice" id="message" role="status" aria-live="polite"></div></div>
+<div class="notice" id="statusMessage" role="status" aria-live="polite"></div></div>
 <div class="panel"><div class="row"><div><h2 style="font:400 24px Georgia,serif;margin:0">Saved briefs</h2><p class="muted">Only briefs created by your signed-in account are shown.</p></div><button class="btn" id="refresh">Refresh</button></div><div id="briefList"><p class="muted">Loading…</p></div></div>
 <div class="footnote">A submitted brief is not a live advertising campaign, an accepted auction bid, an order, or a payment obligation. Campaign activation and payment workflows are intentionally not enabled.</div>
 </section>
@@ -39,7 +39,7 @@ const SUPABASE_URL='https://btbavrsqpsaljarwkxem.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_T_MUHqBqn3gMZw-P4pM6pw_bdHRAu-H';
 const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
-const say=(t,err=false)=>{const el=$('message');el.textContent=t;el.className='notice'+(err?' error':'');el.style.display='block'};
+const say=(t,err=false)=>{const el=$('statusMessage');el.textContent=t;el.className='notice'+(err?' error':'');el.style.display='block'};
 const objectiveLabels={brand_awareness:'Brand awareness',product_launch:'Product launch',lead_generation:'Lead generation',website_traffic:'Website traffic',community_growth:'Community growth'};
 let currentUser=null;
 async function loadBrands(){
