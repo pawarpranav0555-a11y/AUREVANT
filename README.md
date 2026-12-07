@@ -7,6 +7,7 @@
 
 ## Current state
 - Premium static pre-launch homepage and public information pages are committed.
+- Advertiser portal and admin operations console frontend previews are committed; both are explicitly non-functional, noindex prototypes.
 - Legal pages (Terms, Privacy, Refunds) are drafts requiring the operator's legal details and qualified review.
 - PostgreSQL schema and atomic bid RPC migrations are committed under `supabase/migrations/`.
 - Backend migrations have **not** been applied to a Supabase project or tested against a live database.
