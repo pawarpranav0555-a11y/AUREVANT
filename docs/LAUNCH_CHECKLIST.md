@@ -28,7 +28,7 @@ This checklist is an operational release gate. A checkbox means code or configur
 - [ ] Obtain qualified legal review for India and cross-border advertising, tax/GST, privacy/DPDP, consumer protection, IP, sanctions, FEMA/export and grievance obligations.
 
 ## Required end-to-end verification before live use
-- [ ] Run the GitHub Actions static-site workflow and resolve any reported HTML/link/accessibility issues.
+- [x] GitHub Actions static-site workflow passed on main commit 30ee488270c66be8bd9c4b887e43d1887fb1dd5e.
 - [ ] Test administrator sign-in with the provisioned account, role denial for ordinary accounts and sign-out/session expiry.
 - [ ] Test advertiser signup, email confirmation, sign-in, password reset, brand submission, status visibility and ownership isolation.
 - [ ] Test brand moderation states and campaign brief review actions; verify each action appears in the audit log.
@@ -38,7 +38,7 @@ This checklist is an operational release gate. A checkbox means code or configur
 - [ ] Independently review public views, grants, RLS, RPC execution rights and database backups.
 - [ ] Test mobile and desktop layouts, keyboard navigation, screen-reader labels, contrast, reduced motion and common browsers.
 - [ ] Run performance, uptime, monitoring, backup restore and incident-response drills.
-- [ ] Confirm latest Render deployment is live and smoke-test all public pages against the deployed site.
+- [x] Render deployment for main commit 30ee488270c66be8bd9c4b887e43d1887fb1dd5e is live.\n- [ ] Browser-level smoke-test all public pages on production.
 
 ## Intentionally disabled / deferred
 - [x] Payment gateway, checkout, UPI/cards, payment webhooks, refunds and reconciliation remain out of scope until merchant/provider permission and legal approval.
@@ -55,4 +55,4 @@ This checklist is an operational release gate. A checkbox means code or configur
 - Critical security findings: none in latest Supabase issues run.
 - Performance warnings: none in latest Supabase issues run.
 - Admin access: not provisioned/verified in this task.
-- Latest source branch must be merged and Render deployment confirmed before these source changes are considered live.
+- Latest source is merged to main and the matching Render deployment is live. Browser-level smoke testing and account-level end-to-end tests remain.
