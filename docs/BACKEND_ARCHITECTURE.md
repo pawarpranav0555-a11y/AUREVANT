@@ -9,10 +9,10 @@
 
 ## Non-negotiable auction invariants
 1. USD is the canonical ledger currency; INR is a display/validation equivalent using a versioned FX reference.
-2. Opening bid remains the USD equivalent of INR 10,000, fixed using the documented launch FX rate.
-3. INR-equivalent increments remain exactly ₹3,786 below ₹50,000; ₹8,786 from ₹50,000 to below ₹1,00,000; and ₹15,786 at/above ₹1,00,000.
+2. First bid is exactly ₹10,000; every later bid must be at least ₹1 above the current highest accepted INR bid. There are no fixed increments or tiers.
+3. The highest accepted INR bid ranks #1. Store the USD ledger conversion and versioned FX snapshot for accounting/display, but use the submitted INR paise amount to validate bid ordering.
 4. A bid is not a payment. No per-bid fee.
-5. Only the server may accept bids. A database transaction must lock the auction state, calculate the exact next bid, verify the submitted amount and FX snapshot, write an immutable bid event, and commit atomically.
+5. Only the server may accept bids. A database transaction must lock the auction state, compare against the highest accepted INR bid, write the bid event and commit atomically.
 6. Idempotency keys prevent duplicate bid submissions. Concurrent bid tests are mandatory.
 7. Current bids and verified paid totals are separate concepts. Only succeeded, verified, non-refunded payments count in the lifetime directory.
 8. No simulated events, paid brands, bids, checkout success, traffic or revenue.
