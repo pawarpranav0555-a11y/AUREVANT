@@ -58,6 +58,14 @@ begin
     raise exception 'Auction launch and active FX references must be configured' using errcode = '55000';
   end if;
 
+  -- Verify brand authority before returning even an idempotent retry.
+  if not exists (
+    select 1 from public.advertiser_members m
+    where m.brand_id = p_brand_id and m.user_id = v_user_id
+  ) then
+    raise exception 'You are not authorized to bid for this brand' using errcode = '42501';
+  end if;
+
   -- Idempotent retries return the original accepted bid without creating another.
   select * into v_existing
   from public.bids
@@ -70,13 +78,6 @@ begin
     return query select v_existing.id, v_existing.amount_usd_cents,
                         v_existing.display_amount_inr_paise, v_existing.accepted_at;
     return;
-  end if;
-
-  if not exists (
-    select 1 from public.advertiser_members m
-    where m.brand_id = p_brand_id and m.user_id = v_user_id
-  ) then
-    raise exception 'You are not authorized to bid for this brand' using errcode = '42501';
   end if;
 
   select max(b.amount_usd_cents) into v_current_usd_cents
@@ -122,6 +123,10 @@ begin
   -- INR paise divided by INR/USD gives USD cents. Round to ledger minor unit.
   if v_current_usd_cents is null then
     v_candidate_usd_cents := v_auction.opening_bid_usd_cents;
+    if v_candidate_usd_cents <> round(p_bid_inr_paise / v_fx.inr_per_usd)::bigint then
+      raise exception 'Configured opening USD amount does not match the launch FX reference'
+        using errcode = '55000';
+    end if;
   else
     v_candidate_usd_cents := round(p_bid_inr_paise / v_fx.inr_per_usd)::bigint;
   end if;
