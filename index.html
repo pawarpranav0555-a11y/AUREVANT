@@ -54,6 +54,18 @@ header{box-shadow:0 8px 30px #0005} .logo{font-family:Georgia,serif;letter-spaci
 footer a{color:var(--gold)}
 @media(max-width:760px){.spotlight-grid,.activity-list{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:8px}.company-band{display:block}.company-band .outline{margin-top:18px}}
 
+
+/* Animated gold treatment for the live #1 position */
+.gold-winner{border-color:#b89555;background:radial-gradient(ellipse at 50% -20%,#d8b66a2b,transparent 65%),linear-gradient(145deg,#211b10,#111112);box-shadow:0 0 0 1px #c9a96e20,inset 0 0 34px #c9a96e0b;animation:winnerGlow 3.8s ease-in-out infinite}
+.gold-winner .rank{color:#f0d28e;text-shadow:0 0 18px #d8b66a70;animation:goldPulse 2.8s ease-in-out infinite}
+.gold-winner:before{content:"♛  CURRENT #1";display:inline-block;color:#e7cf96;font-size:9px;letter-spacing:.18em;border:1px solid #a8874d;padding:5px 8px;margin-bottom:7px;animation:crownShine 4s linear infinite}
+.gold-winner:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 20%,#f4dfad12 45%,#fff2cc30 50%,#f4dfad12 55%,transparent 80%);transform:translateX(-130%);animation:goldSweep 5s ease-in-out infinite}
+@keyframes winnerGlow{0%,100%{box-shadow:0 0 0 1px #c9a96e20,0 0 12px #c9a96e0a,inset 0 0 28px #c9a96e08}50%{box-shadow:0 0 0 1px #e2c27b66,0 0 26px #c9a96e22,inset 0 0 38px #c9a96e14}}
+@keyframes goldPulse{0%,100%{text-shadow:0 0 8px #d8b66a35}50%{text-shadow:0 0 22px #f0d28eaa}}
+@keyframes crownShine{0%,70%,100%{filter:brightness(1)}82%{filter:brightness(1.7)}}
+@keyframes goldSweep{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+@media(prefers-reduced-motion:reduce){.gold-winner,.gold-winner .rank,.gold-winner:before,.gold-winner:after{animation:none}}
+
 </style>
 </head>
 <body>
@@ -70,7 +82,7 @@ footer a{color:var(--gold)}
 <section class="section-space" id="brands">
 <div class="section-head"><div><div class="eyebrow">02 / Spotlight selection</div><h2>Top 3 spotlight.</h2></div><p>Featured positions get a stronger visual treatment. Every other valid bidder remains visible in the complete ranking below.</p></div>
 <div class="spotlight-grid">
-<div class="spot-card"><div class="rank">01</div><h3>Awaiting the first leader</h3><p>Global auction position #1</p></div>
+<div class="spot-card gold-winner"><div class="rank">01</div><h3>Awaiting the first leader</h3><p>Global auction position #1 · Gold spotlight</p></div>
 <div class="spot-card"><div class="rank">02</div><h3>Position available</h3><p>Global auction position #2</p></div>
 <div class="spot-card"><div class="rank">03</div><h3>Position available</h3><p>Global auction position #3</p></div>
 </div>
