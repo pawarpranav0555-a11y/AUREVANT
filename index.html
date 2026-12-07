@@ -66,6 +66,50 @@ footer a{color:var(--gold)}
 @keyframes goldSweep{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
 @media(prefers-reduced-motion:reduce){.gold-winner,.gold-winner .rank,.gold-winner:before,.gold-winner:after{animation:none}}
 
+
+/* Refined signature treatment: quiet luxury, not flashy */
+.gold-winner{
+  isolation:isolate;overflow:hidden;min-height:176px;
+  border:1px solid transparent;
+  background:
+    linear-gradient(145deg,#211b11 0%,#171511 48%,#101011 100%) padding-box,
+    linear-gradient(120deg,#8d6d36,#f0d99e 24%,#9c793e 52%,#e5cb8e 78%,#6f542b) border-box;
+  box-shadow:0 14px 42px #0007,0 0 26px #c9a96e12,inset 0 1px #f5e6c333;
+  animation:luxGoldBreath 6s ease-in-out infinite;
+}
+.gold-winner:before{
+  content:"♛  THE LEADING POSITION";
+  display:inline-flex;align-items:center;gap:8px;
+  color:#e7d4a8;background:#d0ad6710;
+  border:1px solid #c9a96e45;border-radius:2px;
+  padding:6px 10px;margin:0 0 10px;
+  font:500 8px/1.2 Arial,sans-serif;letter-spacing:.22em;
+  animation:none;
+}
+.gold-winner:after{
+  content:"";position:absolute;z-index:-1;inset:-30% auto -30% -70%;width:42%;
+  background:linear-gradient(90deg,transparent,#f4e4b82a,transparent);
+  transform:skewX(-18deg);pointer-events:none;
+  animation:luxGoldSweep 8s cubic-bezier(.4,0,.2,1) infinite;
+}
+.gold-winner .rank{
+  color:#f0dba8;font:italic 42px/1 Georgia,serif;
+  letter-spacing:-.06em;text-shadow:0 2px 18px #e1c17b35;
+  animation:none;
+}
+.gold-winner h3{font-size:21px;letter-spacing:.01em}
+.gold-winner p{color:#c2b18d;letter-spacing:.04em}
+@keyframes luxGoldBreath{
+  0%,100%{box-shadow:0 14px 42px #0007,0 0 18px #c9a96e0c,inset 0 1px #f5e6c322}
+  50%{box-shadow:0 16px 48px #0008,0 0 30px #c9a96e20,inset 0 1px #f5e6c355}
+}
+@keyframes luxGoldSweep{
+  0%,58%{left:-70%}
+  88%,100%{left:135%}
+}
+@media(hover:hover){.gold-winner{transition:transform .45s ease,border-color .45s ease}.gold-winner:hover{transform:translateY(-3px);box-shadow:0 20px 54px #0009,0 0 34px #c9a96e24}}
+@media(prefers-reduced-motion:reduce){.gold-winner,.gold-winner:after{animation:none}.gold-winner{transition:none}}
+
 </style>
 </head>
 <body>
