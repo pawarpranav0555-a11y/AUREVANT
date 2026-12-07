@@ -72,3 +72,6 @@ Do not accept real bids or payments until the above gates are satisfied.
 - Render static-site deployment for that commit is live at https://aurevant.onrender.com.
 - Browser-level production smoke testing, admin provisioning and advertiser end-to-end tests remain release tasks.
 - Supabase latest advisor run reports no issues; auction remains prelaunch with no FX rates and no accepted bids.
+
+- A final least-privilege Data API grant migration was applied and recorded. Security-invoker public views now have the required RLS-protected base-table SELECT grants; advertiser signup/portfolio and admin/brief workflows have only their required grants. Anonymous access to campaign briefs and admin audit logs is revoked.
+- Verified: anon cannot read campaign briefs or admin audit logs, cannot insert into core tables, and cannot execute the bid RPC. No payment writes are granted.
