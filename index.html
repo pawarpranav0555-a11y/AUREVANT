@@ -198,21 +198,21 @@ html{scroll-padding-top:82px}
 <div class="spot-card"><div class="rank">02</div><h3>Position available</h3><p>Global auction position #2</p></div>
 <div class="spot-card"><div class="rank">03</div><h3>Position available</h3><p>Global auction position #3</p></div>
 </div>
-<div class="filters"><div><div class="tabs"><button class="tab active" type="button" disabled title="Available when live auction data is connected">All-time</button><button class="tab" type="button" disabled title="Available when live auction data is connected">Today</button></div><div class="sub" style="margin-top:7px">Filters activate when the live auction database is connected.</div></div><div class="cats"><button class="cat active" type="button" disabled>All</button><button class="cat" type="button" disabled>Productivity</button><button class="cat" type="button" disabled>Agents</button><button class="cat" type="button" disabled>Crypto</button><button class="cat" type="button" disabled>Developer</button><button class="cat" type="button" disabled>Other</button></div></div>
-<div class="table"><div class="table-head"><span>Rank</span><span>Brand</span><span>Current bid</span><span>Category</span></div><div class="table-empty">All valid participating brands will appear here, in rank order. No live entries yet.</div></div>
+<div class="filters"><div><div class="tabs"><button class="tab active" type="button" disabled title="Available when live auction data is connected">All-time</button><button class="tab" type="button" disabled title="Available when live auction data is connected">Today</button></div><div class="sub" style="margin-top:7px" id="auction-refresh">Loading verified auction data…</div></div><div class="cats"><button class="cat active" type="button" disabled>All</button><button class="cat" type="button" disabled>Productivity</button><button class="cat" type="button" disabled>Agents</button><button class="cat" type="button" disabled>Crypto</button><button class="cat" type="button" disabled>Developer</button><button class="cat" type="button" disabled>Other</button></div></div>
+<div class="table"><div class="table-head"><span>Rank</span><span>Brand</span><span>Current bid</span><span>Category</span></div><div class="table-empty" id="ranking-rows">No verified bids yet. Every participating brand will appear here.</div></div>
 </section>
 <section class="section-space" id="directory">
 <div class="section-head"><div><div class="eyebrow">03 / Permanent public record</div><h2>Lifetime verified directory.</h2></div><p>Every brand with a successful, verified, non-refunded campaign payment stays discoverable in the public directory.</p></div>
 <div class="panel directory">
 <div class="directory-head"><div><div class="rank-title">All verified paid brands</div><div class="sub">A transparent record of advertiser participation.</div></div><span class="pill">Verified payments only</span></div>
-<div class="directory-tools"><input type="search" placeholder="Search brand or company" aria-label="Search brand or company" disabled><select aria-label="Filter by category" disabled><option>All categories</option></select><select aria-label="Filter by country" disabled><option>All countries</option></select></div>
-<div class="table"><div class="table-head"><span>Brand</span><span>Verified paid</span><span>Campaign</span><span>Record</span></div><div class="table-empty">No verified paid advertisers yet. Every eligible brand will appear here. There is no Top 10 limit on this directory.</div></div>
+<div class="directory-tools"><input id="directory-search" type="search" placeholder="Search brand or company" aria-label="Search brand or company"><select id="directory-category" aria-label="Filter by category"><option value="">All categories</option></select><select id="directory-country" aria-label="Filter by country"><option value="">All countries</option></select></div>
+<div class="table"><div class="table-head"><span>Brand</span><span>Verified paid</span><span>Campaign</span><span>Record</span></div><div class="table-empty" id="directory-rows">No verified paid advertisers yet. Every eligible brand will appear here.</div></div>
 <p class="sub" style="margin:14px 0 0">Live bid amount and verified amount paid are shown separately. Pending, failed, refunded or disputed payments do not count as verified paid campaigns.</p>
 </div>
 </section>
 <section class="section-space">
 <div class="section-head"><div><div class="eyebrow">04 / Live transparency</div><h2>Activity, as it happens.</h2></div><p>Only genuine system events will appear here. No simulated bids, invented brands or fabricated traffic figures.</p></div>
-<div class="activity-list"><div class="activity-item"><b>New brand registrations</b>Verified advertiser registrations will appear here.</div><div class="activity-item"><b>Bid movements</b>Valid server-recorded bid changes will appear here.</div><div class="activity-item"><b>Campaign verification</b>Confirmed payment and campaign status updates will appear here.</div></div>
+<div class="activity-list" id="activity-feed"><div class="activity-item"><b>Activity feed</b>Loading verified system events…</div></div>
 </section>
 <div class="lower" id="rules">
 <section class="panel info"><div class="eyebrow">05 / Transparent bidding</div><h3>Open bid increases</h3><p>The next valid bid is calculated from the current leading bid. No per-bid charge.</p><div class="rate-list"><div class="rate"><span>Opening bid</span><strong>₹10,000</strong></div><div class="rate"><span>Minimum raise</span><strong>₹1</strong></div><div class="rate"><span>Maximum bid</span><strong>No fixed limit</strong></div></div><div class="sub" style="margin-top:13px">First bid is ₹10,000. Every later bid must be at least ₹1 above the current highest bid. No fixed increments or tiers. Bidding is not payment.</div></section>
@@ -222,8 +222,69 @@ html{scroll-padding-top:82px}
 <div class="disclaimer"><strong>Pre-launch notice:</strong> Public preview only. Live bidding, accounts, advertiser registration, admin controls and payment collection are not active. No live bids, brands, visitors or revenue are being represented as real. Campaign terms, payment operations and legal review must be completed before launch.</div>
 </main>
 <footer><div>© <span id="year"></span> BRANDSTAGE · THE GLOBAL STAGE FOR BRANDS</div><div>Global Advertising Slot Auction · <a href="platform.html">Platform</a> · <a href="advertiser-preview.html">Advertiser portal preview</a> · <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refunds.html">Refunds</a> · <a href="#companies">Company enquiries</a> · Pre-launch preview</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
-
+const SUPABASE_URL='https://btbavrsqpsaljarwkxem.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_T_MUHqBqn3gMZw-P4pM6pw_bdHRAu-H';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const moneyINR=paise=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(Number(paise||0)/100);
+const moneyUSD=cents=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(Number(cents||0)/100);
+const safe=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=txt??'';return el};
+let ranking=[],directory=[];
+function addOption(select,value){if(!value)return;const o=document.createElement('option');o.value=value;o.textContent=value;select.append(o)}
+function renderRanking(){
+ const host=document.getElementById('ranking-rows');host.replaceChildren();
+ if(!ranking.length){host.className='table-empty';host.textContent='No verified bids yet. Every participating brand will appear here.';return}
+ host.className='ranking-list';
+ ranking.forEach((b)=>{const row=document.createElement('div');row.className='table-head';row.style.gridTemplateColumns='70px 1fr 150px 130px';row.style.borderBottom='1px solid var(--line)';row.append(safe('span','',String(b.global_rank)),safe('span','',b.brand_name),safe('span','',moneyINR(b.display_amount_inr_paise)),safe('span','',b.category||'Uncategorised'));host.append(row)});
+}
+function renderDirectory(){
+ const q=document.getElementById('directory-search').value.trim().toLowerCase();
+ const cat=document.getElementById('directory-category').value;
+ const country=document.getElementById('directory-country').value;
+ const host=document.getElementById('directory-rows');host.replaceChildren();
+ const rows=directory.filter(b=>(!q||[b.brand_name,b.brand_id].some(x=>String(x||'').toLowerCase().includes(q)))&&(!cat||b.category===cat)&&(!country||b.country_code===country));
+ if(!rows.length){host.className='table-empty';host.textContent=directory.length?'No brands match these filters.':'No verified paid advertisers yet. Every eligible brand will appear here.';return}
+ host.className='directory-list';
+ rows.forEach(b=>{const row=document.createElement('div');row.className='table-head';row.style.gridTemplateColumns='1fr 150px 130px 130px';row.style.borderBottom='1px solid var(--line)';row.append(safe('span','',b.brand_name),safe('span','',moneyUSD(b.total_paid_usd_cents)),safe('span','',String(b.verified_payment_count)+' verified payments'),safe('span','',b.last_verified_payment_at?new Date(b.last_verified_payment_at).toLocaleDateString():'Verified'));host.append(row)});
+}
+async function loadPublicData(){
+ const statusEl=document.querySelector('#auction .auction-top .sub');
+ const refresh=document.getElementById('auction-refresh');
+ try{
+  const [a,b,d,e]=await Promise.all([
+   db.from('public_auction_status').select('id,slug,title,status,opening_bid_inr_paise').eq('slug','global-advertising-auction').maybeSingle(),
+   db.from('brand_current_bids').select('auction_id,brand_id,brand_name,category,country_code,bid_id,amount_usd_cents,display_amount_inr_paise,accepted_at,global_rank').order('global_rank',{ascending:true}),
+   db.from('lifetime_verified_paid').select('brand_id,brand_name,category,country_code,total_paid_usd_cents,verified_payment_count,last_verified_payment_at').order('last_verified_payment_at',{ascending:false}),
+   db.from('public_activity_feed').select('id,event_type,public_summary,occurred_at,brand_name,category,country_code').order('occurred_at',{ascending:false}).limit(6)
+  ]);
+  for(const x of [a,b,d,e])if(x.error)throw x.error;
+  if(a.data){const s=a.data.status.toUpperCase();statusEl.innerHTML='STATUS: <span style="color:var(--gold)"></span>';statusEl.querySelector('span').textContent=s}
+  ranking=b.data||[];directory=d.data||[];
+  const leader=ranking[0];
+  const leaderBox=document.querySelector('.featured .feature-foot');
+  if(leader){leaderBox.querySelector('.empty').textContent=leader.brand_name;document.querySelector('.featured .slot.price').textContent=moneyINR(leader.display_amount_inr_paise)}
+  const cards=document.querySelectorAll('.spot-card');
+  cards.forEach((card,i)=>{const item=ranking[i];if(item){card.querySelector('.rank').textContent=String(i+1).padStart(2,'0');card.querySelector('h3').textContent=item.brand_name;card.querySelector('p').textContent='Global auction position #'+(i+1)+' · '+moneyINR(item.display_amount_inr_paise)}});
+  renderRanking();
+  const categories=[...new Set(directory.map(x=>x.category).filter(Boolean))].sort();
+  const countries=[...new Set(directory.map(x=>x.country_code).filter(Boolean))].sort();
+  categories.forEach(x=>addOption(document.getElementById('directory-category'),x));
+  countries.forEach(x=>addOption(document.getElementById('directory-country'),x));
+  renderDirectory();
+  const feed=document.getElementById('activity-feed');feed.replaceChildren();
+  (e.data||[]).forEach(ev=>{const item=safe('div','activity-item');item.append(safe('b','',ev.brand_name||'Platform update'),safe('span','',ev.public_summary+' · '+new Date(ev.occurred_at).toLocaleString()));feed.append(item)});
+  if(!e.data?.length){const item=safe('div','activity-item');item.append(safe('b','','No public activity yet'),safe('span','','Verified system events will appear here when they occur.'));feed.append(item)}
+  refresh.textContent='Live database connected · '+new Date().toLocaleTimeString();
+ }catch(err){console.error('BRANDSTAGE public data error',err);refresh.textContent='Live data temporarily unavailable. The site remains in pre-launch mode.'}
+}
+document.getElementById('directory-search').addEventListener('input',renderDirectory);
+document.getElementById('directory-category').addEventListener('change',renderDirectory);
+document.getElementById('directory-country').addEventListener('change',renderDirectory);
+loadPublicData();
+setInterval(loadPublicData,60000);
 </script>
+
 </body></html>
