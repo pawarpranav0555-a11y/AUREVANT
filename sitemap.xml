@@ -11,4 +11,7 @@
   <url><loc>https://aurevant.onrender.com/terms.html</loc></url>
   <url><loc>https://aurevant.onrender.com/privacy.html</loc></url>
   <url><loc>https://aurevant.onrender.com/refunds.html</loc></url>
+  <url><loc>https://aurevant.onrender.com/global-advertising-auction.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://aurevant.onrender.com/brand-marketing.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://aurevant.onrender.com/ai-marketing-studio.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
