@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0c">
+<meta name="description" content="Create your BRANDSTAGE advertiser account and submit your brand for verification.">
+<title>Advertiser Access | BRANDSTAGE</title>
+<link rel="stylesheet" href="aurevant-theme.css">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--panel:#151515;--line:#38332b;--gold:#c9a96e;--ivory:#f3efe6;--muted:#aaa398}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#332719 0,transparent 45%),var(--bg);color:var(--ivory);font:14px/1.6 Inter,Arial,sans-serif}a{color:var(--gold);text-decoration:none}header{padding:22px 6vw;border-bottom:1px solid #302d28}.logo{font:700 18px Georgia,serif;letter-spacing:.24em;color:var(--ivory)}.logo span{color:var(--gold)}main{width:min(760px,90vw);margin:55px auto 80px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.2em;text-transform:uppercase}h1{font:400 clamp(38px,7vw,58px)/1.05 Georgia,serif;margin:12px 0}.lead{color:#bdb6aa;max-width:620px}.panel{background:linear-gradient(145deg,#1b1a18,#111112);border:1px solid var(--line);padding:26px;margin-top:22px}.tabs{display:flex;gap:10px;margin-bottom:22px}.tabs button,.primary,.secondary{border:1px solid #6c5838;background:transparent;color:var(--gold);padding:11px 15px;cursor:pointer;font:inherit}.tabs button.active,.primary{background:var(--gold);color:#111;border-color:var(--gold)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:6px;margin-bottom:14px}.field.full{grid-column:1/-1}label{font-size:11px;color:#c9c0b1}input,select{width:100%;padding:12px;background:#0d0d0e;border:1px solid #403a30;color:var(--ivory);font:14px Arial}input:focus,select:focus{outline:1px solid var(--gold)}.muted{color:var(--muted);font-size:12px}.notice{padding:12px 14px;border:1px solid #6c5838;background:#1a1711;color:#ddc99f;font-size:12px;margin:15px 0;display:none}.error{border-color:#7b4942;background:#211514;color:#efb5aa}.primary{width:100%;margin-top:8px}.hidden{display:none!important}footer{text-align:center;padding:24px;color:#77736b;border-top:1px solid #292725;font-size:11px}@media(max-width:560px){main{margin-top:35px}.panel{padding:19px}.grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header><a class="logo" href="index.html">BRAND<span>STAGE</span></a></header>
+<main>
+<div class="eyebrow">Advertiser portal · Secure account access</div>
+<h1>Put your brand on the global stage.</h1>
+<p class="lead">Create an advertiser account, then submit your brand for review. Brand submissions remain pending until the BRANDSTAGE team verifies ownership and details.</p>
+<div class="panel">
+<div class="tabs"><button id="signupTab" class="active" type="button">Create account</button><button id="loginTab" type="button">Sign in</button></div>
+<form id="authForm">
+<div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required maxlength="254"></div>
+<div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="new-password" required minlength="8" maxlength="72"></div>
+<button class="primary" id="authButton" type="submit">Create advertiser account</button>
+<p class="muted" id="authHint">Use an email address you can verify. Email confirmation may be required before sign-in.</p>
+</form>
+<div id="brandSection" class="hidden">
+<div class="notice" id="authSuccess" style="display:block">Account authenticated. Submit your brand details below for manual verification.</div>
+<form id="brandForm">
+<div class="grid">
+<div class="field full"><label for="brandName">Brand / business name *</label><input id="brandName" required minlength="2" maxlength="100"></div>
+<div class="field full"><label for="legalName">Registered legal name (optional)</label><input id="legalName" maxlength="160"></div>
+<div class="field full"><label for="website">Official website (optional)</label><input id="website" type="url" placeholder="https://example.com" maxlength="300"></div>
+<div class="field"><label for="category">Business category</label><input id="category" maxlength="80" placeholder="e.g. Technology"></div>
+<div class="field"><label for="country">Country code (ISO 2-letter)</label><input id="country" maxlength="2" placeholder="IN" pattern="[A-Za-z]{2}"></div>
+</div>
+<button class="primary" type="submit">Submit brand for verification</button>
+</form>
+</div>
+<div class="notice" id="message" role="status" aria-live="polite"></div>
+<p class="muted">By continuing, you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>. Do not submit payment details or confidential credentials here.</p>
+</div>
+<p class="muted">Auction participation is not open yet. This portal currently supports account creation and brand submission only. Bidding and payments remain disabled until launch checks are complete.</p>
+</main>
+<footer>© 2026 BRANDSTAGE · The Global Stage for Brands</footer>
+<script>
+(function(){
+ const SUPABASE_URL='https://btbavrsqpsaljarwkxem.supabase.co';
+ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_T_MUHqBqn3gMZw-P4pM6pw_bdHRAu-H';
+ const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+ let mode='signup';
+ const $=id=>document.getElementById(id);
+ const message=(text,error=false)=>{const el=$('message');el.textContent=text;el.className='notice'+(error?' error':'');el.style.display='block'};
+ function setMode(next){mode=next;$('signupTab').classList.toggle('active',mode==='signup');$('loginTab').classList.toggle('active',mode==='login');$('authButton').textContent=mode==='signup'?'Create advertiser account':'Sign in';$('password').autocomplete=mode==='signup'?'new-password':'current-password';$('authHint').textContent=mode==='signup'?'Use an email address you can verify. Email confirmation may be required before sign-in.':'Sign in with your verified advertiser account.';$('message').style.display='none'}
+ $('signupTab').addEventListener('click',()=>setMode('signup'));$('loginTab').addEventListener('click',()=>setMode('login'));
+ async function refreshSession(){const {data}=await client.auth.getSession();if(data.session){$('authForm').classList.add('hidden');$('brandSection').classList.remove('hidden')}else{$('authForm').classList.remove('hidden');$('brandSection').classList.add('hidden')}}
+ $('authForm').addEventListener('submit',async e=>{e.preventDefault();const button=$('authButton');button.disabled=true;try{const email=$('email').value.trim(),password=$('password').value;let result;if(mode==='signup'){result=await client.auth.signUp({email,password});if(result.error)throw result.error;if(result.data.session){await refreshSession();message('Account created and signed in. You can now submit your brand.')}else{message('Account created. Check your email for the confirmation link, then return here and sign in.')}}else{result=await client.auth.signInWithPassword({email,password});if(result.error)throw result.error;await refreshSession();message('You are signed in. Submit your brand details below.')}}catch(err){message(err.message||'Unable to complete account request.',true)}finally{button.disabled=false}});
+ $('brandForm').addEventListener('submit',async e=>{e.preventDefault();const button=e.submitter;button.disabled=true;try{const {data,error}=await client.rpc('register_advertiser_brand',{p_display_name:$('brandName').value.trim(),p_legal_name:$('legalName').value.trim()||null,p_official_website:$('website').value.trim()||null,p_category:$('category').value.trim()||null,p_country_code:$('country').value.trim().toUpperCase()||null});if(error)throw error;$('brandForm').reset();message('Brand submitted successfully. Reference: '+data+'. Status: Pending verification. Our team must approve it before it appears publicly.')}catch(err){message(err.message||'Brand submission failed. Please try again.',true)}finally{button.disabled=false}});
+ client.auth.onAuthStateChange((_event,session)=>{if(session)refreshSession()});refreshSession();
+})();
+</script>
+</body>
+</html>
