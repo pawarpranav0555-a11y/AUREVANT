@@ -12,7 +12,7 @@
 - Supabase schema and open-increment bid RPC migrations are applied to project `btbavrsqpsaljarwkxem`.
 - Public read models are deployed for auction status, verified live ranking, lifetime verified paid brands and genuine activity events.
 - Base tables remain closed to public client reads and writes; the public website uses read-only views only.
-- Live authentication, advertiser onboarding, admin console, payment gateway and campaign checkout are not active. The bid RPC is present but the auction remains pre-launch and cannot accept bids.
+- Live authentication, advertiser onboarding, admin console, payment gateway and campaign checkout are not active. The bid RPC is disabled for all client roles until advertiser onboarding, admin authorization and the final security review are complete. The auction remains pre-launch and cannot accept bids.
 - The Render service is a static site. GitHub commits trigger automatic deployments.
 
 ## Product invariants
