@@ -1,3 +1,20 @@
 User-agent: *
 Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: OAI-AdsBot
+Allow: /
+
+# Search indexing is allowed. Model-training crawler access is managed separately.
+User-agent: GPTBot
+Disallow: /
+
 Sitemap: https://aurevant.onrender.com/sitemap.xml
