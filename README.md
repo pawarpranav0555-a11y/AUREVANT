@@ -53,3 +53,15 @@ Do not accept real bids or payments until the above gates are satisfied.
 - New pages: `campaign-workspace.html` and `admin.html`.
 - New migration references: `supabase/migrations/20261207070000_campaign_briefs.sql` and `supabase/migrations/20261207071000_admin_moderation.sql`.
 - These changes do not enable live bidding, payment collection, checkout, refunds or campaign activation.
+
+
+## Admin operations and launch controls (7 December 2026)
+- Admin Console includes brand moderation, campaign brief review, audit history, FX snapshot entry, launch/active FX selection, auction status controls and bid voiding.
+- Production Supabase migrations aurevant_admin_operations_controls and aurevant_rls_policy_performance are applied and stored in supabase/migrations/.
+- Admin RPCs use invoker security, trusted app_metadata.role=admin, and are not executable by anon. Client execution of submit_auction_bid remains disabled.
+- Live auction transition is blocked in the admin console. Auction remains prelaunch until a real FX reference, owner configuration and independent security review are complete.
+- Advertiser portal includes a brand portfolio view, campaign workspace entry and password recovery update flow.
+- Legal & Trust Centre links draft policies and identifies missing operator/legal details.
+- A dependency-free static-site checker and GitHub Actions workflow are included.
+- Latest Supabase advisor run: no critical security findings and no performance warnings. This is not a substitute for end-to-end user testing.
+- No FX rates or bids have been inserted. Payments, checkout and payment webhooks remain intentionally deferred.
