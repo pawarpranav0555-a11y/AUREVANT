@@ -18,7 +18,7 @@
 - One global auction.
 - USD is the canonical ledger currency; INR is a display/validation equivalent using a versioned FX reference.
 - Opening bid: USD equivalent of INR 10,000.
-- INR-equivalent increments: ₹3,786 below ₹50,000; ₹8,786 from ₹50,000 to below ₹1,00,000; ₹15,786 at/above ₹1,00,000.
+- First bid: exactly ₹10,000. Every later bid must be at least ₹1 above the current highest accepted INR bid. No fixed increments or tiers.
 - No per-bid fee. A bid is not a payment.
 - Current bids and verified payments must always be shown separately.
 - Only successful, verified, non-refunded campaign payments count in the lifetime paid directory.
