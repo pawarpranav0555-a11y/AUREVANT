@@ -78,7 +78,7 @@ The platform must sell a credible advertising outcome and premium presentation, 
 - Publish indexable, fast, accessible brand profiles and category/country directory pages with canonical URLs, metadata, Open Graph previews, structured data only where accurate, XML sitemap, and robots directives.
 - Create share cards and copyable profile links for advertisers. Add a QR code for approved public profiles when practical.
 - Provide editorial-style brand features and a newsroom/announcements section only for factual, approved stories. Clearly label paid/sponsored placements.
-- Prepare reusable campaign assets and copy for the advertiser to publish. BRANDSTAGE-owned external social distribution must be described according to actual channels and audience size, never implied before those channels exist.
+- Prepare reusable campaign assets and copy for use within the advertiser's own website and campaigns. BRANDSTAGE does not connect to or publish through external social channels.
 - Build an opt-in newsletter for platform updates and featured brand announcements, with unsubscribe and consent records.
 - Make the site multilingual-ready, beginning with English and adding languages only after translations and support can be maintained.
 
@@ -150,7 +150,7 @@ No phase is considered complete until implemented, tested, and deployed. A speci
 ## Reference-video analysis and resulting product requirements
 
 ### Outbid-style discovery and auction inspiration
-The December 3 reference video shows an Outbid-style interface with a prominent claim for the #1 position, a product URL or social handle submission, selectable categories, all-time/today views, and a ranked list of products with bid amounts. A separate screen displays project-level traffic and revenue metrics. These are observations of the reference interface only; its displayed performance figures are not independently verified and must not be repeated as BRANDSTAGE results.
+The December 3 reference video shows an Outbid-style interface with a prominent claim for the #1 position, an official brand website submission, selectable categories, all-time/today views, and a ranked list of products with bid amounts. A separate screen displays project-level traffic and revenue metrics. These are observations of the reference interface only; its displayed performance figures are not independently verified and must not be repeated as BRANDSTAGE results.
 
 BRANDSTAGE may adopt the useful product patterns while retaining its own published rules:
 - A clear global #1 spotlight and a full ranked list, with category browsing and all-time/current-period filters.
@@ -169,7 +169,7 @@ Related reference clips demonstrate a connected AI workflow: researching trends,
 5. Outreach assistant: draft partnership and campaign emails for human approval.
 6. Market intelligence workspace: publish or schedule only through authorized platform integrations and explicit account permissions.
 - AI outputs must identify assumptions, cite research sources where available, and require advertiser review before publication or outreach.
-- Do not scrape private accounts, bypass platform restrictions, send unsolicited bulk messages, or claim social distribution that has not occurred.
+- Do not scrape private accounts, bypass platform restrictions, send unsolicited bulk messages, or claim external distribution that has not occurred.
 
 ## Search visibility and AI discovery strategy
 - Build distinct, substantial landing pages for global advertising auctions, brand marketing and AI-assisted marketing. Each page must answer the visitor's actual question and link to relevant product workflows.
