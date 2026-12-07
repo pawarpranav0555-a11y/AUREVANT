@@ -16,7 +16,8 @@ This checklist is an operational release gate. A checkbox means code or configur
 - [x] Anonymous execution of admin RPCs is revoked. Client execution of submit_auction_bid remains revoked.
 - [x] Database RLS policies consolidated and query-plan performance warnings cleared in the latest Supabase advisor run.
 - [x] Shared UI theme includes responsive surfaces, focus states, subtle motion and prefers-reduced-motion handling.
-- [x] Static site validation script and GitHub Actions workflow added; latest main run passed.\n- [x] Least-privilege Data API grants applied for security-invoker views and advertiser/admin workflows; anonymous access to campaign briefs and admin audit logs revoked.
+- [x] Static site validation script and GitHub Actions workflow added; latest main run passed.
+- [x] Least-privilege Data API grants applied for security-invoker views and advertiser/admin workflows; anonymous access to campaign briefs and admin audit logs revoked.
 
 ## Requires owner configuration or real-world inputs
 - [ ] Project owner must provision the intended administrator account with trusted Supabase Auth app_metadata.role=admin.
@@ -38,7 +39,8 @@ This checklist is an operational release gate. A checkbox means code or configur
 - [ ] Independently review public views, grants, RLS, RPC execution rights and database backups.
 - [ ] Test mobile and desktop layouts, keyboard navigation, screen-reader labels, contrast, reduced motion and common browsers.
 - [ ] Run performance, uptime, monitoring, backup restore and incident-response drills.
-- [x] Render deployment for main commit 30ee488270c66be8bd9c4b887e43d1887fb1dd5e is live.\n- [ ] Browser-level smoke-test all public pages on production.
+- [x] Render deployment for main commit 30ee488270c66be8bd9c4b887e43d1887fb1dd5e is live.
+- [ ] Browser-level smoke-test all public pages on production.
 
 ## Intentionally disabled / deferred
 - [x] Payment gateway, checkout, UPI/cards, payment webhooks, refunds and reconciliation remain out of scope until merchant/provider permission and legal approval.
@@ -53,6 +55,7 @@ This checklist is an operational release gate. A checkbox means code or configur
 - FX references: none recorded yet; opening USD ledger amount remains unset.
 - Accepted bids: zero.
 - Critical security findings: none in latest Supabase issues run.
-- Performance warnings: none in latest Supabase issues run.\n- Data API grants: public read views can use RLS-protected base tables; anon cannot access campaign briefs/admin audit log or execute write operations.
+- Performance warnings: none in latest Supabase issues run.
+- Data API grants: public read views can use RLS-protected base tables; anon cannot access campaign briefs/admin audit log or execute write operations.
 - Admin access: not provisioned/verified in this task.
 - Latest source is merged to main and the matching Render deployment is live. Browser-level smoke testing and account-level end-to-end tests remain.
