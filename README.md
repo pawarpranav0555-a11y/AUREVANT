@@ -35,3 +35,10 @@
 7. Run security, concurrency, FX-boundary, idempotency, refund and load tests before production launch.
 
 Do not accept real bids or payments until the above gates are satisfied.
+
+## Advertiser portal
+
+- `advertiser.html` provides Supabase Auth sign-up/sign-in and authenticated brand submission.
+- Brand submissions are created with `pending` verification status and an owner membership through `public.register_advertiser_brand`.
+- The RPC validates the signed-in user, brand name, website format, category length, and two-letter country code. It is executable only by `authenticated` users; it does not approve or publish brands.
+- Email confirmation depends on the Supabase Auth project settings. The auction remains pre-launch; live bidding and payment collection remain disabled.
