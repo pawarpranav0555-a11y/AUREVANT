@@ -15,4 +15,7 @@
   <url><loc>https://aurevant.onrender.com/brand-marketing.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://aurevant.onrender.com/ai-marketing-studio.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://aurevant.onrender.com/advertiser.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://aurevant.onrender.com/categories.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://aurevant.onrender.com/rules.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://aurevant.onrender.com/faq.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
