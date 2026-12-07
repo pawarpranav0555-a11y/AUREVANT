@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0c0d">
+<meta name="description" content="AUREVANT — Own the Spotlight. A premium global advertising auction and verified brand directory.">
+<title>AUREVANT | Own the Spotlight</title>
+<style>
+:root{color-scheme:dark;--bg:#0c0c0d;--panel:#151516;--line:#34312b;--gold:#c8a96b;--ivory:#f2eee5;--muted:#aaa69d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ivory);font-family:Inter,Arial,sans-serif;line-height:1.6}
+header{height:78px;border-bottom:1px solid #282725;display:flex;align-items:center;justify-content:space-between;padding:0 7vw}
+.logo{letter-spacing:.27em;font-size:19px;font-weight:700}.logo span{color:var(--gold)}
+nav a{color:var(--muted);text-decoration:none;margin-left:28px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.hero{min-height:620px;padding:120px 8vw 90px;background:radial-gradient(ellipse at 75% 35%,#30271b 0%,#171513 25%,#0c0c0d 65%);display:flex;align-items:center}
+.kicker{color:var(--gold);letter-spacing:.32em;font-size:11px;text-transform:uppercase}
+h1{font-family:Georgia,serif;font-size:clamp(54px,9vw,112px);line-height:.98;font-weight:400;letter-spacing:-.045em;margin:28px 0;max-width:850px}
+h1 em{color:var(--gold);font-weight:400}.lead{max-width:570px;color:#c2bdb2;font-size:17px}
+.actions{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}.btn{padding:14px 22px;text-decoration:none;text-transform:uppercase;letter-spacing:.12em;font-size:11px;border:1px solid var(--gold);color:var(--bg);background:var(--gold)}.btn.alt{background:transparent;color:var(--ivory);border-color:#625844}
+section{padding:82px 8vw;border-top:1px solid #282725}.section-head{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:30px}h2{font:400 clamp(32px,5vw,54px)/1.1 Georgia,serif;margin:10px 0}.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tile{border:1px solid var(--line);background:var(--panel);padding:26px;min-height:175px}.tile b{color:var(--gold);font:400 26px Georgia,serif}.tile p{color:var(--muted);font-size:14px}
+.notice{border:1px solid #51452f;background:#17140f;padding:22px 25px;color:#d7c8a9;font-size:14px}
+footer{padding:32px 8vw;color:#77736b;border-top:1px solid #282725;font-size:12px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:700px){header{padding:0 5vw}nav a{margin-left:12px;font-size:10px}.hero{padding:90px 6vw}.grid{grid-template-columns:1fr}section{padding:60px 6vw}.section-head{display:block}}
+</style>
+</head>
+<body>
+<header><div class="logo">AURE<span>V</span>ANT</div><nav><a href="#auction">Auction</a><a href="#directory">Directory</a><a href="#about">About</a></nav></header>
+<main>
+<div class="hero"><div><div class="kicker">The global stage for ambitious brands</div><h1>Own the <em>Spotlight.</em></h1><p class="lead">A premium global advertising auction where brands compete for visibility and build a lasting place in the public record.</p><div class="actions"><a class="btn" href="#auction">Explore the auction</a><a class="btn alt" href="#about">Discover AUREVANT</a></div></div></div>
+<section id="auction"><div class="section-head"><div><div class="kicker">01 / Live auction</div><h2>The next position is earned.</h2></div><div class="muted">Global auction · USD ledger · INR display planned</div></div><div class="notice">The public auction is not accepting bids yet. Live bidding will open only after account security, server-side bid validation, published campaign rules, and operational checks are complete. No bids or rankings are being fabricated.</div></section>
+<section id="directory"><div class="section-head"><div><div class="kicker">02 / Brand directory</div><h2>A record that lasts.</h2></div></div><div class="notice">The verified paid-brand directory will list advertisers only after successful payment verification. No advertisers have been published yet.</div></section>
+<section id="about"><div class="kicker">03 / The AUREVANT standard</div><h2>Visibility with a verifiable record.</h2><div class="grid"><div class="tile"><b>01</b><h3>One global stage</h3><p>A single auction ledger designed for brands and audiences across markets.</p></div><div class="tile"><b>02</b><h3>Transparent ranking</h3><p>Valid bids determine auction order. Verified payments are shown separately.</p></div><div class="tile"><b>03</b><h3>Permanent history</h3><p>Participating brands remain in the public record, even when their position changes.</p></div></div></section>
+</main>
+<footer><div>© <span id="year"></span> AUREVANT. Own the Spotlight.</div><div>Public launch site · Auction and payments not yet active</div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear()</script>
+</body></html>
