@@ -14,6 +14,7 @@ create table public.auctions (
   opening_bid_usd_cents bigint,
   opening_bid_inr_paise bigint not null default 1000000,
   active_fx_rate_id uuid,
+  launch_fx_rate_id uuid,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -33,6 +34,9 @@ create table public.fx_rates (
 alter table public.auctions
   add constraint auctions_active_fx_rate_fk
   foreign key (active_fx_rate_id) references public.fx_rates(id);
+alter table public.auctions
+  add constraint auctions_launch_fx_rate_fk
+  foreign key (launch_fx_rate_id) references public.fx_rates(id);
 
 create table public.brands (
   id uuid primary key default gen_random_uuid(),
