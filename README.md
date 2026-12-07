@@ -9,9 +9,10 @@
 - Premium static pre-launch homepage and public information pages are committed.
 - Advertiser portal and admin operations console frontend previews are committed; both are explicitly non-functional, noindex prototypes.
 - Legal pages (Terms, Privacy, Refunds) are drafts requiring the operator's legal details and qualified review.
-- PostgreSQL schema and atomic bid RPC migrations are committed under `supabase/migrations/`.
-- Backend migrations have **not** been applied to a Supabase project or tested against a live database.
-- No live authentication, advertiser onboarding, bid submission, admin console, payment gateway or campaign checkout is active.
+- Supabase schema and open-increment bid RPC migrations are applied to project `btbavrsqpsaljarwkxem`.
+- Public read models are deployed for auction status, verified live ranking, lifetime verified paid brands and genuine activity events.
+- Base tables remain closed to public client reads and writes; the public website uses read-only views only.
+- Live authentication, advertiser onboarding, admin console, payment gateway and campaign checkout are not active. The bid RPC is present but the auction remains pre-launch and cannot accept bids.
 - The Render service is a static site. GitHub commits trigger automatic deployments.
 
 ## Product invariants
@@ -25,9 +26,9 @@
 - Never fabricate brands, bids, activity, traffic, testimonials or revenue.
 
 ## Required next steps
-1. Create and configure a Supabase project; apply and test migrations.
-2. Implement authentication, advertiser onboarding, server-authoritative reads/writes and admin RBAC.
-3. Add database/API integration, live ranking, directory and genuine activity feed.
+1. Finish security review of the public views, bid RPC and database access model.
+2. Implement authentication, advertiser onboarding, brand verification, server-authoritative writes and admin RBAC.
+3. Add secure registration and moderation workflows; keep public ranking and directory read-only.
 4. Finalize campaign duration, auction close rules, payment deadline, cancellation and refund terms.
 5. Complete legal-entity, tax, privacy, advertising and cross-border legal review.
 6. Obtain payment-provider merchant approval; implement hosted checkout and verified signed webhooks.
