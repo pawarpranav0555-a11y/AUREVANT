@@ -1,60 +1,58 @@
-# AUREVANT Launch Checklist
+# AUREVANT non-payment launch checklist
 
-This checklist is an operational gate, not evidence that a check has passed. Mark an item complete only after the named owner has tested it in the target environment and recorded evidence.
+This checklist is an operational release gate. A checkbox means code or configuration exists only where stated; do not mark a production check complete until the named test has passed and evidence is recorded.
 
-## Public website and content
-- [x] Homepage and public information pages are present in the repository.
-- [x] Auction rules page states INR 10,000 as the exact opening bid.
-- [x] Later bid minimum is INR 1 above the current highest accepted INR bid; there are no fixed increments or tiers.
-- [x] FAQ, category discovery and How It Works pages are present.
-- [x] Sitemap includes the new public pages.
-- [ ] Verify every public navigation link on desktop and mobile.
-- [ ] Check keyboard navigation, focus visibility, semantic headings and screen-reader labels.
-- [ ] Check image alt text, contrast, reduced-motion and responsive layout at common viewport widths.
-- [ ] Confirm canonical URLs, robots directives, Open Graph metadata and sitemap accessibility in production.
+## Implemented in source and production database
+- [x] Public homepage and information pages, including auction rules, FAQ, categories, How It Works and Legal & Trust Centre.
+- [x] Exact first bid rule: ₹10,000; later accepted bids must be at least ₹1 above the current highest accepted INR bid.
+- [x] Advertiser email/password signup and sign-in UI.
+- [x] Advertiser brand submission with pending review and owner membership.
+- [x] Password reset request and recovery-password update flow in the portal code.
+- [x] Advertiser brand portfolio status view and campaign workspace link.
+- [x] Campaign brief draft and submission workflow with ownership RLS.
+- [x] Admin console: advertiser moderation, campaign brief review and audit history.
+- [x] Admin console: create immutable FX snapshots, configure launch/active FX, move auction between prelaunch/scheduled/paused/closed, inspect accepted bids and void a bid with a reason.
+- [x] Admin operations RPCs are invoker-security functions and require trusted app_metadata.role=admin.
+- [x] Anonymous execution of admin RPCs is revoked. Client execution of submit_auction_bid remains revoked.
+- [x] Database RLS policies consolidated and query-plan performance warnings cleared in the latest Supabase advisor run.
+- [x] Shared UI theme includes responsive surfaces, focus states, subtle motion and prefers-reduced-motion handling.
+- [x] Static site validation script and GitHub Actions workflow added.
 
-## Advertiser workflow (non-payment)
-- [x] Supabase email/password sign-up and sign-in UI is present.
-- [x] Brand submission calls the authenticated registration RPC and remains pending review.
-- [x] Password reset email request is available from the advertiser portal.
-- [ ] Test signup, email confirmation, sign-in, sign-out and password reset end-to-end in the configured Supabase Auth project.
-- [ ] Test brand submission validation, duplicate handling and ownership membership.
-- [ ] Verify pending/rejected/suspended brands are never exposed as verified public brands.
+## Requires owner configuration or real-world inputs
+- [ ] Project owner must provision the intended administrator account with trusted Supabase Auth app_metadata.role=admin.
+- [ ] Operator must supply a real, documented USD-INR FX source and reference; no rate is fabricated or prefilled.
+- [ ] Configure launch and active FX snapshots in the Admin Console after a valid source is chosen.
+- [ ] Confirm Supabase Auth email confirmation, SMTP delivery, redirect URLs and password recovery settings in the actual project.
+- [ ] Confirm support email, legal entity, registered address, registration and tax details, and grievance/privacy contact.
+- [ ] Define actual ad inventory, creative specifications, campaign duration, auction close/tie rules, winner obligations and cancellation terms.
+- [ ] Obtain qualified legal review for India and cross-border advertising, tax/GST, privacy/DPDP, consumer protection, IP, sanctions, FEMA/export and grievance obligations.
 
-## Campaign planning and admin moderation (non-payment)
-- [x] Campaign brief workspace supports draft and review submission.
-- [x] Admin console checks trusted `app_metadata.role = admin`.
-- [x] Admin moderation supports brand verify/reject/suspend/return-to-pending, campaign brief approve/archive and audit history.
-- [ ] Project owner must provision the intended admin claim in Supabase Auth; the page cannot grant itself access.
-- [ ] Test all moderation RPCs with an authorized admin and a normal advertiser account.
-- [ ] Review audit-log completeness, actor identity, immutable history and unauthorized access denial.
-- [ ] Implement and test secure admin controls for FX-rate activation, auction lifecycle, bid review/voiding and campaign-term configuration before launch. These controls are not currently implemented in the admin console.
+## Required end-to-end verification before live use
+- [ ] Run the GitHub Actions static-site workflow and resolve any reported HTML/link/accessibility issues.
+- [ ] Test administrator sign-in with the provisioned account, role denial for ordinary accounts and sign-out/session expiry.
+- [ ] Test advertiser signup, email confirmation, sign-in, password reset, brand submission, status visibility and ownership isolation.
+- [ ] Test brand moderation states and campaign brief review actions; verify each action appears in the audit log.
+- [ ] Test FX snapshot creation with a real source, launch/active selection, conversion rounding and configuration lock after accepted bids.
+- [ ] Test auction status transitions and ensure live is rejected.
+- [ ] Test bid voiding, ranking recomputation and audit history using controlled test records only.
+- [ ] Independently review public views, grants, RLS, RPC execution rights and database backups.
+- [ ] Test mobile and desktop layouts, keyboard navigation, screen-reader labels, contrast, reduced motion and common browsers.
+- [ ] Run performance, uptime, monitoring, backup restore and incident-response drills.
+- [ ] Confirm latest Render deployment is live and smoke-test all public pages against the deployed site.
 
-## Auction and data integrity (non-payment)
-- [x] Product specification and current bid migration specify exact INR 10,000 opening bid.
-- [x] Current bid migration specifies a minimum INR 1 increase after the opening bid.
-- [x] USD is the canonical ledger and each accepted bid retains an FX reference.
-- [ ] Independently review the applied database migration state against repository migration files.
-- [ ] Test FX conversion boundaries, rounding, stale FX references and opening-bid conversion.
-- [ ] Test simultaneous bids, idempotency replay, authorization and bid ordering.
-- [ ] Review public views for data leakage and ensure empty states never fabricate rankings or activity.
-- [ ] Keep the bid RPC unavailable to client roles until the final security review and operational controls are approved.
-- [ ] Do not set the auction to live until an authorized operator completes the documented launch gate.
+## Intentionally disabled / deferred
+- [x] Payment gateway, checkout, UPI/cards, payment webhooks, refunds and reconciliation remain out of scope until merchant/provider permission and legal approval.
+- [x] Auction live activation is blocked in the Admin Console.
+- [x] submit_auction_bid is not executable by anon or authenticated client roles pending the separate bid-security release gate.
+- [ ] Enable live bid RPC only after independent security/concurrency/FX review and explicit owner release.
+- [ ] Enable payment processing only after provider approval, signed webhook verification, server-side reconciliation, refunds and legal review.
 
-## Legal and operational
-- [ ] Replace draft legal placeholders with the actual operating entity, registered address, grievance contact and support channels.
-- [ ] Obtain qualified review for company/KYC, GST, cross-border tax/FEMA, consumer protection, advertising, privacy/DPDP, sanctions, refunds and disputes.
-- [ ] Finalize campaign deliverables, duration, auction close rules, payment deadline, cancellation and refund policy.
-- [ ] Configure monitoring, backups, alerting, incident response, rate limiting and abuse controls.
-- [ ] Run production smoke tests and document rollback procedure.
-
-## Payments (intentionally deferred)
-- [ ] Obtain merchant/provider approval.
-- [ ] Implement hosted/tokenized checkout only.
-- [ ] Implement signed raw-body webhook verification, idempotency and server-side payment status verification.
-- [ ] Implement refund, chargeback and reconciliation workflows.
-- [ ] Never collect card PAN/CVV, UPI PIN, OTP or banking passwords in AUREVANT forms.
-- [ ] Keep checkout and payment collection disabled until end-to-end tests and legal approval pass.
-
-## Current deployment note
-GitHub source changes have been committed to `main`. Render deployment of the latest commit must be confirmed separately in the Render dashboard before considering the changes live.
+## Current verified production state (7 December 2026)
+- Supabase project: AUREVANT, region ap-south-1, ACTIVE_HEALTHY.
+- Auction: prelaunch; opening INR amount is ₹10,000.
+- FX references: none recorded yet; opening USD ledger amount remains unset.
+- Accepted bids: zero.
+- Critical security findings: none in latest Supabase issues run.
+- Performance warnings: none in latest Supabase issues run.
+- Admin access: not provisioned/verified in this task.
+- Latest source branch must be merged and Render deployment confirmed before these source changes are considered live.
