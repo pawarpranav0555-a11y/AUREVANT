@@ -145,3 +145,37 @@ No phase is considered complete until implemented, tested, and deployed. A speci
 - Start with lightweight, cost-controlled tools and human-reviewed AI workflows. Add paid model providers, creator distribution and advertising spend only after unit economics and customer demand are validated.
 - Separate platform subscription, creative services, sponsored placements, campaign media spend and auction payments in pricing and financial reporting.
 - Publish deliverables, duration, service limits, taxes, cancellation terms and support responsibilities before accepting payment for any add-on.
+
+
+## Reference-video analysis and resulting product requirements
+
+### Outbid-style discovery and auction inspiration
+The December 3 reference video shows an Outbid-style interface with a prominent claim for the #1 position, a product URL or social handle submission, selectable categories, all-time/today views, and a ranked list of products with bid amounts. A separate screen displays project-level traffic and revenue metrics. These are observations of the reference interface only; its displayed performance figures are not independently verified and must not be repeated as AUREVANT results.
+
+AUREVANT may adopt the useful product patterns while retaining its own published rules:
+- A clear global #1 spotlight and a full ranked list, with category browsing and all-time/current-period filters.
+- Brand/project submission using an official website or approved social profile, category, country, company description, logo and moderation workflow.
+- Public project/brand cards that explain what is being promoted and link to the official destination.
+- Genuine activity and analytics panels, including views, referral clicks and campaign outcomes only when captured and defined by the live system.
+- No copied competitor branding, layout assets, fabricated traffic/revenue, hidden bid boosts or per-bid fees.
+- The AUREVANT bid policy remains authoritative: ₹10,000 opening bid and at least ₹1 above the current leader for every later accepted bid.
+
+### AI marketing workflow inspiration
+Related reference clips demonstrate a connected AI workflow: researching trends, analyzing a brand's social profile, checking brand colours and typography, preparing social content, and coordinating specialist agents such as researcher, strategist, editor and email assistant. AUREVANT's future AI Studio may translate these patterns into a controlled workflow:
+1. Researcher: gather public trend and competitor evidence with source links and dates.
+2. Strategist: develop positioning, audience hypotheses and a campaign brief.
+3. Creative editor: draft scripts, captions, creative briefs and brand-consistent variants.
+4. Campaign analyst: summarize measured performance and recommend experiments.
+5. Outreach assistant: draft partnership and campaign emails for human approval.
+6. Social connector: publish or schedule only through authorized platform integrations and explicit account permissions.
+- AI outputs must identify assumptions, cite research sources where available, and require advertiser review before publication or outreach.
+- Do not scrape private accounts, bypass platform restrictions, send unsolicited bulk messages, or claim social distribution that has not occurred.
+
+## Search visibility and AI discovery strategy
+- Build distinct, substantial landing pages for global advertising auctions, brand marketing and AI-assisted marketing. Each page must answer the visitor's actual question and link to relevant product workflows.
+- Maintain descriptive titles, meta descriptions, canonical URLs, crawlable internal links, accessible text content, image alt text, Open Graph sharing metadata, and a maintained XML sitemap.
+- Support future language and regional versions with distinct URLs and correctly reciprocal hreflang annotations only when translations are complete and supportable.
+- Permit relevant search crawlers in robots.txt where appropriate. OAI-SearchBot access is independent from GPTBot model-training access; the platform may allow search discovery without opting into model training.
+- Connect Google Search Console and Bing Webmaster Tools after domain ownership verification. Monitor indexing, query impressions, clicks, country performance, crawl errors and sitemap status.
+- Earn legitimate references through customer case studies (with permission), partner pages, industry publications, useful research, events and founder outreach. Do not buy spam links, generate doorway pages or mass-produce near-duplicate AI content.
+- Rankings are not guaranteed. Optimize for relevant qualified visitors, brand enquiries, campaign conversion and customer retention rather than vanity position alone.
