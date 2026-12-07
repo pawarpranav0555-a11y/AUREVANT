@@ -53,8 +53,9 @@ begin
   if v_auction.status <> 'live' then
     raise exception 'Auction is not accepting bids' using errcode = '55000';
   end if;
-  if v_auction.active_fx_rate_id is null then
-    raise exception 'Auction FX reference is not configured' using errcode = '55000';
+  if v_auction.active_fx_rate_id is null or v_auction.launch_fx_rate_id is null
+     or v_auction.opening_bid_usd_cents is null then
+    raise exception 'Auction launch and active FX references must be configured' using errcode = '55000';
   end if;
 
   -- Idempotent retries return the original accepted bid without creating another.
@@ -80,7 +81,9 @@ begin
 
   select * into v_fx
   from public.fx_rates
-  where id = v_auction.active_fx_rate_id
+  where id = case when v_current_usd_cents is null
+                  then v_auction.launch_fx_rate_id
+                  else v_auction.active_fx_rate_id end
     and base_currency = 'USD'
     and quote_currency = 'INR';
   if not found then
@@ -116,7 +119,11 @@ begin
   end if;
 
   -- INR paise divided by INR/USD gives USD cents. Round to ledger minor unit.
-  v_candidate_usd_cents := round(p_bid_inr_paise / v_fx.inr_per_usd)::bigint;
+  if v_current_usd_cents is null then
+    v_candidate_usd_cents := v_auction.opening_bid_usd_cents;
+  else
+    v_candidate_usd_cents := round(p_bid_inr_paise / v_fx.inr_per_usd)::bigint;
+  end if;
   if v_candidate_usd_cents <= coalesce(v_current_usd_cents, 0) then
     raise exception 'Bid does not exceed the current global leader' using errcode = '22023';
   end if;
