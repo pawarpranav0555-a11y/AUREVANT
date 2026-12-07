@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0c"><meta name="robots" content="noindex,nofollow">
+<title>Campaign Workspace | AUREVANT</title>
+<link rel="stylesheet" href="aurevant-theme.css">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--panel:#151515;--line:#38332b;--gold:#c9a96e;--ivory:#f3efe6;--muted:#aaa398}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#332719 0,transparent 45%),var(--bg);color:var(--ivory);font:14px/1.65 Inter,Arial,sans-serif}a{color:var(--gold);text-decoration:none}header{padding:20px 5vw;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.logo{font:700 18px Georgia,serif;letter-spacing:.24em;color:var(--ivory)}main{width:min(1100px,92vw);margin:42px auto 80px}.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}h1{font:400 clamp(36px,6vw,58px)/1.05 Georgia,serif;margin:10px 0}.lead,.muted{color:var(--muted)}.panel{background:linear-gradient(145deg,#1b1a18,#111112);border:1px solid var(--line);padding:24px;margin:18px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:6px;margin-bottom:14px}.field.full{grid-column:1/-1}label{font-size:11px;color:#c9c0b1}input,select,textarea{width:100%;padding:12px;background:#0d0d0e;border:1px solid #403a30;color:var(--ivory);font:14px Arial}textarea{min-height:100px;resize:vertical}.btn{border:1px solid #806a43;background:transparent;color:var(--gold);padding:11px 16px;cursor:pointer;font:inherit}.btn.primary{background:var(--gold);color:#111}.btn:disabled{opacity:.5;cursor:not-allowed}.tabs{display:flex;gap:8px;margin:18px 0}.notice{display:none;padding:12px 14px;border:1px solid #6c5838;background:#1a1711;color:#ddc99f;margin:14px 0}.notice.error{border-color:#7b4942;background:#211514;color:#efb5aa}.hidden{display:none!important}.brief{border:1px solid var(--line);padding:16px;margin:10px 0;background:#111}.brief h3{font:400 20px Georgia,serif;margin:0 0 5px}.brief-meta{color:var(--muted);font-size:11px}.row{display:flex;justify-content:space-between;align-items:center;gap:14px}.tag{border:1px solid #665438;color:#d9c28f;padding:4px 8px;font-size:9px;text-transform:uppercase;letter-spacing:.1em}.actions{display:flex;gap:8px;flex-wrap:wrap}.auth{max-width:480px}.footnote{font-size:11px;color:var(--muted);border-left:2px solid var(--gold);padding:10px 14px;background:#17140f;margin-top:18px}footer{text-align:center;padding:24px;color:#77736b;border-top:1px solid #292725;font-size:11px}@media(max-width:620px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:18px}.row{align-items:flex-start;flex-direction:column}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header><a class="logo" href="index.html">AUREVANT</a><nav><a href="advertiser.html">Advertiser Portal</a> · <a href="platform.html">Platform</a></nav></header>
+<main>
+<div class="eyebrow">Advertiser tools / Workspace</div><h1>Campaign planning, <span style="color:var(--gold);font-style:italic">in one place.</span></h1>
+<p class="lead">Create and manage campaign briefs for brands you own. This workspace saves planning records only. It does not publish campaigns, place bids, or collect payments.</p>
+<section class="panel auth" id="authPanel"><h2 style="font:400 25px Georgia,serif">Sign in to your advertiser account</h2><p class="muted">Use the account created in the AUREVANT Advertiser Portal.</p><form id="authForm"><div class="field"><label for="email">Email</label><input id="email" type="email" required autocomplete="email"></div><div class="field"><label for="password">Password</label><input id="password" type="password" required autocomplete="current-password"></div><button class="btn primary" id="authButton">Sign in</button></form><p class="muted">New to AUREVANT? <a href="advertiser.html">Create an advertiser account</a>.</p></section>
+<section id="workspace" class="hidden">
+<div class="row"><div><div class="eyebrow">Your workspace</div><h2 style="font:400 28px Georgia,serif;margin:5px 0">Campaign briefs</h2><p class="muted" id="signedInAs"></p></div><button class="btn" id="signOut">Sign out</button></div>
+<div class="panel"><div class="row"><div><h2 style="font:400 24px Georgia,serif;margin:0">New campaign brief</h2><p class="muted">Save a draft or submit it for internal review.</p></div><span class="tag">Planning only</span></div>
+<form id="briefForm"><div class="grid">
+<div class="field"><label for="brand">Brand</label><select id="brand" required><option value="">Loading your brands…</option></select></div>
+<div class="field"><label for="title">Campaign title</label><input id="title" maxlength="120" required placeholder="e.g. India product launch"></div>
+<div class="field"><label for="objective">Objective</label><select id="objective" required><option value="brand_awareness">Brand awareness</option><option value="product_launch">Product launch</option><option value="lead_generation">Lead generation</option><option value="website_traffic">Website traffic</option><option value="community_growth">Community growth</option></select></div>
+<div class="field"><label for="audience">Target audience</label><input id="audience" maxlength="500" placeholder="Who should this campaign reach?"></div>
+<div class="field full"><label for="message">Key message</label><textarea id="message" maxlength="1000" placeholder="What should people remember about this brand or offer?"></textarea></div>
+<div class="field full"><label for="notes">Campaign notes</label><textarea id="notes" maxlength="5000" placeholder="Creative direction, deliverables, timing, references and internal notes"></textarea></div>
+</div><div class="actions"><button class="btn primary" type="submit" data-status="draft">Save draft</button><button class="btn" type="submit" data-status="submitted_for_review">Submit for review</button></div></form>
+<div class="notice" id="message" role="status" aria-live="polite"></div></div>
+<div class="panel"><div class="row"><div><h2 style="font:400 24px Georgia,serif;margin:0">Saved briefs</h2><p class="muted">Only briefs created by your signed-in account are shown.</p></div><button class="btn" id="refresh">Refresh</button></div><div id="briefList"><p class="muted">Loading…</p></div></div>
+<div class="footnote">A submitted brief is not a live advertising campaign, an accepted auction bid, an order, or a payment obligation. Campaign activation and payment workflows are intentionally not enabled.</div>
+</section>
+</main><footer>© 2026 AUREVANT · The Global Stage for Brands</footer>
+<script>
+(function(){
+const SUPABASE_URL='https://btbavrsqpsaljarwkxem.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_T_MUHqBqn3gMZw-P4pM6pw_bdHRAu-H';
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+const say=(t,err=false)=>{const el=$('message');el.textContent=t;el.className='notice'+(err?' error':'');el.style.display='block'};
+const objectiveLabels={brand_awareness:'Brand awareness',product_launch:'Product launch',lead_generation:'Lead generation',website_traffic:'Website traffic',community_growth:'Community growth'};
+let currentUser=null;
+async function loadBrands(){
+ const {data:members,error}=await client.from('advertiser_members').select('brand_id').eq('user_id',currentUser.id);
+ if(error)throw error;
+ const ids=(members||[]).map(x=>x.brand_id);
+ const select=$('brand');select.innerHTML='<option value="">Choose a brand</option>';
+ if(!ids.length){select.innerHTML='<option value="">No brand submitted yet</option>';return}
+ const {data:brands,error:brandError}=await client.from('brands').select('id,display_name,verification_status').in('id',ids).order('display_name');
+ if(brandError)throw brandError;
+ for(const b of (brands||[])){const o=document.createElement('option');o.value=b.id;o.textContent=b.display_name+' · '+b.verification_status;select.appendChild(o)}
+}
+function safeText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function loadBriefs(){
+ const {data,error}=await client.from('campaign_briefs').select('id,brand_id,title,objective,target_audience,status,created_at,updated_at').order('updated_at',{ascending:false});
+ if(error)throw error;
+ const host=$('briefList');host.innerHTML='';
+ if(!data?.length){host.innerHTML='<p class="muted">No campaign briefs yet. Create your first draft above.</p>';return}
+ const brandNames={};for(const o of $('brand').options)if(o.value)brandNames[o.value]=o.textContent;
+ for(const b of data){const card=document.createElement('article');card.className='brief';card.innerHTML='<div class="row"><div><h3>'+safeText(b.title)+'</h3><div class="brief-meta">'+safeText(brandNames[b.brand_id]||'Your brand')+' · '+safeText(objectiveLabels[b.objective]||b.objective)+'</div></div><span class="tag">'+safeText(b.status.replaceAll('_',' '))+'</span></div><p class="brief-meta" style="margin:10px 0 0">Updated '+new Date(b.updated_at).toLocaleString()+'</p>'+(b.status==='draft'?'<div class="actions" style="margin-top:12px"><button class="btn" data-submit="'+b.id+'">Submit for review</button></div>':'');host.appendChild(card)}
+ host.querySelectorAll('[data-submit]').forEach(btn=>btn.addEventListener('click',async()=>{btn.disabled=true;const {error}=await client.from('campaign_briefs').update({status:'submitted_for_review',updated_at:new Date().toISOString()}).eq('id',btn.dataset.submit);if(error){say(error.message,true);btn.disabled=false}else{say('Brief submitted for review. It is not a live campaign.');await loadBriefs()}}));
+}
+async function refresh(){
+ const {data,error}=await client.auth.getSession();if(error)throw error;
+ const session=data.session;
+ if(!session){$('authPanel').classList.remove('hidden');$('workspace').classList.add('hidden');return}
+ currentUser=session.user;$('authPanel').classList.add('hidden');$('workspace').classList.remove('hidden');$('signedInAs').textContent=session.user.email||'Signed in';
+ await loadBrands();await loadBriefs();
+}
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();$('authButton').disabled=true;const {error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});$('authButton').disabled=false;if(error)say(error.message,true);else{try{await refresh()}catch(err){say(err.message,true)}}});
+$('signOut').addEventListener('click',async()=>{await client.auth.signOut();currentUser=null;await refresh()});
+$('refresh').addEventListener('click',async()=>{try{await loadBrands();await loadBriefs();say('Workspace refreshed.')}catch(e){say(e.message,true)}});
+$('briefForm').addEventListener('submit',async e=>{e.preventDefault();const status=e.submitter?.dataset.status||'draft';const payload={brand_id:$('brand').value,created_by:currentUser.id,title:$('title').value.trim(),objective:$('objective').value,target_audience:$('audience').value.trim(),key_message:$('message').value.trim(),campaign_notes:$('notes').value.trim(),status};
+ if(!payload.brand_id){say('Select one of your submitted brands first.',true);return}
+ const buttons=$('briefForm').querySelectorAll('button');buttons.forEach(b=>b.disabled=true);
+ try{const {error}=await client.from('campaign_briefs').insert(payload);if(error)throw error;$('briefForm').reset();say(status==='draft'?'Campaign brief saved as a draft.':'Campaign brief submitted for review.');await loadBriefs()}catch(err){say(err.message||'Unable to save brief.',true)}finally{buttons.forEach(b=>b.disabled=false)}
+});
+client.auth.onAuthStateChange(()=>{refresh().catch(e=>say(e.message,true))});refresh().catch(e=>say(e.message,true));
+})();
+</script>
+</body></html>
