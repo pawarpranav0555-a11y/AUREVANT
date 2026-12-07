@@ -7,12 +7,14 @@
 
 ## Current state
 - Premium static pre-launch homepage and public information pages are committed.
-- Advertiser portal and admin operations console frontend previews are committed; both are explicitly non-functional, noindex prototypes.
+- `advertiser.html` supports Supabase email/password sign-up/sign-in and pending brand submission.
+- `campaign-workspace.html` provides an authenticated, RLS-protected campaign brief workspace (drafts and review submissions only; no campaign publishing or payments).
+- `admin.html` is a noindex moderation console gated by trusted Supabase `app_metadata.role = admin`; it supports brand verification, campaign brief review and an audit trail.
 - Legal pages (Terms, Privacy, Refunds) are drafts requiring the operator's legal details and qualified review.
 - Supabase schema and open-increment bid RPC migrations are applied to project `btbavrsqpsaljarwkxem`.
 - Public read models are deployed for auction status, verified live ranking, lifetime verified paid brands and genuine activity events.
 - Base tables remain closed to public client reads and writes; the public website uses read-only views only.
-- Live authentication, advertiser onboarding, admin console, payment gateway and campaign checkout are not active. The bid RPC is disabled for all client roles until advertiser onboarding, admin authorization and the final security review are complete. The auction remains pre-launch and cannot accept bids.
+- Advertiser authentication and brand onboarding are implemented. Campaign brief planning and admin moderation workflows are implemented in the app and database; the admin console remains inaccessible until an authorized project owner assigns the trusted `app_metadata.role = admin` claim to the intended administrator. Payment gateway, checkout, campaign activation and payment webhooks are intentionally not active. The bid RPC remains disabled for client roles pending final auction security review. The auction remains pre-launch and cannot accept bids.
 - The Render service is a static site. GitHub commits trigger automatic deployments.
 
 ## Product invariants
@@ -42,3 +44,12 @@ Do not accept real bids or payments until the above gates are satisfied.
 - Brand submissions are created with `pending` verification status and an owner membership through `public.register_advertiser_brand`.
 - The RPC validates the signed-in user, brand name, website format, category length, and two-letter country code. It is executable only by `authenticated` users; it does not approve or publish brands.
 - Email confirmation depends on the Supabase Auth project settings. The auction remains pre-launch; live bidding and payment collection remain disabled.
+
+
+## Non-payment workflows added (7 December 2026)
+- Campaign brief records are stored in `public.campaign_briefs` with RLS policies restricting advertiser access to their own brand memberships and briefs.
+- Admin moderation uses trusted `app_metadata.role = admin` claims, invoker-security RPCs, and `public.admin_audit_log`.
+- Admin access is not self-service and must be provisioned by a project owner through Supabase Auth administration. Never use user-editable metadata for authorization.
+- New pages: `campaign-workspace.html` and `admin.html`.
+- New migration references: `supabase/migrations/20261207070000_campaign_briefs.sql` and `supabase/migrations/20261207071000_admin_moderation.sql`.
+- These changes do not enable live bidding, payment collection, checkout, refunds or campaign activation.
