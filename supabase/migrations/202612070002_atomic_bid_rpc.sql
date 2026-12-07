@@ -79,6 +79,11 @@ begin
     raise exception 'You are not authorized to bid for this brand' using errcode = '42501';
   end if;
 
+  select max(b.amount_usd_cents) into v_current_usd_cents
+  from public.bids b
+  where b.auction_id = p_auction_id and b.status = 'accepted';
+
+  -- Choose launch FX only for the opening bid; later bids use the active snapshot.
   select * into v_fx
   from public.fx_rates
   where id = case when v_current_usd_cents is null
@@ -89,10 +94,6 @@ begin
   if not found then
     raise exception 'Valid USD-INR FX reference not found' using errcode = '55000';
   end if;
-
-  select max(b.amount_usd_cents) into v_current_usd_cents
-  from public.bids b
-  where b.auction_id = p_auction_id and b.status = 'accepted';
 
   if v_current_usd_cents is null then
     -- First valid bid equals the INR 10,000 opening amount, converted at
