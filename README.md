@@ -1,7 +1,7 @@
-# AUREVANT
+# BRANDSTAGE
 
-**Tagline:** Own the Spotlight.  
-**Product:** Global Advertising Slot Auction and verified advertiser directory.  
+**Tagline:** The Global Stage for Brands.  
+**Product:** Global Brand Advertising Auction and verified advertiser discovery platform.  
 **Public preview:** https://aurevant.onrender.com  
 **Repository:** https://github.com/pawarpranav0555-a11y/AUREVANT
 
