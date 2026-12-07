@@ -62,7 +62,7 @@ The platform must sell a credible advertising outcome and premium presentation, 
 ### Brand profile and spotlight
 - Give every approved advertiser a shareable public profile with its verified display name, legal name where appropriate, approved logo, official website, category, country, company description, approved media, and verification status.
 - The #1 spotlight should have a distinct premium visual treatment while clearly identifying it as the current BRANDSTAGE auction leader, not the world's number-one company.
-- Support brand story, product/service highlights, official social links, campaign dates, and a prominent official-site link. Content must be submitted or approved by the advertiser and moderated before publication.
+- Support brand story, product/service highlights, official brand website and approved contact links, campaign dates, and a prominent official-site link. Content must be submitted or approved by the advertiser and moderated before publication.
 - Keep current auction rank, historical rank, bid amount, campaign payment amount, and campaign status as separate data fields and labels.
 - Preserve the public participation history without implying that an outbid or expired campaign is still active.
 
@@ -78,7 +78,7 @@ The platform must sell a credible advertising outcome and premium presentation, 
 - Publish indexable, fast, accessible brand profiles and category/country directory pages with canonical URLs, metadata, Open Graph previews, structured data only where accurate, XML sitemap, and robots directives.
 - Create share cards and copyable profile links for advertisers. Add a QR code for approved public profiles when practical.
 - Provide editorial-style brand features and a newsroom/announcements section only for factual, approved stories. Clearly label paid/sponsored placements.
-- Prepare reusable social post assets and copy for the advertiser to publish. BRANDSTAGE-owned social distribution must be described according to actual channels and audience size, never implied before those channels exist.
+- Prepare reusable campaign assets and copy for the advertiser to publish. BRANDSTAGE-owned external social distribution must be described according to actual channels and audience size, never implied before those channels exist.
 - Build an opt-in newsletter for platform updates and featured brand announcements, with unsubscribe and consent records.
 - Make the site multilingual-ready, beginning with English and adding languages only after translations and support can be maintained.
 
@@ -118,7 +118,7 @@ No phase is considered complete until implemented, tested, and deployed. A speci
 
 ### AI Brand Growth Studio
 - Brand Growth Engine: create a structured brand brief, audience hypotheses, positioning options, and a 30-day campaign plan from advertiser-approved inputs.
-- Creative Studio: draft social captions, campaign concepts, short-video scripts, ad copy, and localized variants. Require advertiser review before publication.
+- Creative Studio: draft campaign copy, campaign concepts, short-video scripts, ad copy, and localized variants. Require advertiser review before publication.
 - Landing Page Builder: generate campaign-page drafts with approved product information, official links, and clear calls to action.
 - Audience Intelligence: report privacy-safe aggregate views, referral sources, outbound clicks, and country-level engagement only where tracking is enabled and lawful.
 - Campaign Optimizer: compare creative variants and suggest changes based on measured evidence, not fabricated predictions.
@@ -154,20 +154,20 @@ The December 3 reference video shows an Outbid-style interface with a prominent 
 
 BRANDSTAGE may adopt the useful product patterns while retaining its own published rules:
 - A clear global #1 spotlight and a full ranked list, with category browsing and all-time/current-period filters.
-- Brand/project submission using an official website or approved social profile, category, country, company description, logo and moderation workflow.
+- Brand/project submission using an official website or approved official website, category, country, company description, logo and moderation workflow.
 - Public project/brand cards that explain what is being promoted and link to the official destination.
 - Genuine activity and analytics panels, including views, referral clicks and campaign outcomes only when captured and defined by the live system.
 - No copied competitor branding, layout assets, fabricated traffic/revenue, hidden bid boosts or per-bid fees.
 - The BRANDSTAGE bid policy remains authoritative: ₹10,000 opening bid and at least ₹1 above the current leader for every later accepted bid.
 
 ### AI marketing workflow inspiration
-Related reference clips demonstrate a connected AI workflow: researching trends, analyzing a brand's social profile, checking brand colours and typography, preparing social content, and coordinating specialist agents such as researcher, strategist, editor and email assistant. BRANDSTAGE's future AI Studio may translate these patterns into a controlled workflow:
+Related reference clips demonstrate a connected AI workflow: researching trends, analyzing a brand's official website, checking brand colours and typography, preparing campaign content, and coordinating specialist agents such as researcher, strategist, editor and email assistant. BRANDSTAGE's future AI Studio may translate these patterns into a controlled workflow:
 1. Researcher: gather public trend and competitor evidence with source links and dates.
 2. Strategist: develop positioning, audience hypotheses and a campaign brief.
 3. Creative editor: draft scripts, captions, creative briefs and brand-consistent variants.
 4. Campaign analyst: summarize measured performance and recommend experiments.
 5. Outreach assistant: draft partnership and campaign emails for human approval.
-6. Social connector: publish or schedule only through authorized platform integrations and explicit account permissions.
+6. Market intelligence workspace: publish or schedule only through authorized platform integrations and explicit account permissions.
 - AI outputs must identify assumptions, cite research sources where available, and require advertiser review before publication or outreach.
 - Do not scrape private accounts, bypass platform restrictions, send unsolicited bulk messages, or claim social distribution that has not occurred.
 
