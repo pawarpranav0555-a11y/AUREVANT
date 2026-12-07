@@ -19,7 +19,7 @@ class Page(HTMLParser):
         self.title_text = ""
         self.has_viewport = False
         self.has_h1 = False
-        self.label_for = set()
+        self.label_for = set()\n        self.aria_label_ids = set()
         self.input_ids = set()
         self.in_title = False
     def handle_starttag(self, tag, attrs):
@@ -31,7 +31,7 @@ class Page(HTMLParser):
             if a["id"] in self.ids: ERRORS.append(f"{self.path}: duplicate id {a['id']}")
             self.ids.add(a["id"])
         if tag == "label" and a.get("for"): self.label_for.add(a["for"])
-        if tag in ("input", "select", "textarea") and a.get("id"): self.input_ids.add(a["id"])
+        if tag in ("input", "select", "textarea") and a.get("id"):\n            self.input_ids.add(a["id"])\n            if a.get("aria-label"): self.aria_label_ids.add(a["id"])
         if tag == "img":
             self.images += 1
             if "alt" not in a: ERRORS.append(f"{self.path}: image missing alt attribute")
@@ -56,7 +56,7 @@ for path in pages:
     if not p.title_text: ERRORS.append(f"{path.name}: missing or empty title")
     if not p.has_viewport: ERRORS.append(f"{path.name}: missing responsive viewport meta")
     if not p.has_h1: ERRORS.append(f"{path.name}: missing primary h1")
-    for field in p.input_ids - p.label_for:
+    for field in p.input_ids - p.label_for - p.aria_label_ids:
         # Buttons and hidden machine fields are not expected to have labels.
         ERRORS.append(f"{path.name}: form control id '{field}' has no matching label[for]")
 
@@ -64,7 +64,7 @@ for name, page in parsed.items():
     for raw in page.links:
         u = urlsplit(raw)
         if u.scheme or u.netloc or raw.startswith(("#", "data:", "javascript:")): continue
-        target = (ROOT / u.path).resolve() if u.path else (ROOT / name).resolve()
+        relative_path = u.path.lstrip("/")\n        if u.path == "/": relative_path = "index.html"\n        target = (ROOT / relative_path).resolve() if relative_path else (ROOT / name).resolve()
         if not str(target).startswith(str(ROOT.resolve())): 
             ERRORS.append(f"{name}: path escapes site root: {raw}")
             continue
