@@ -65,3 +65,10 @@ Do not accept real bids or payments until the above gates are satisfied.
 - A dependency-free static-site checker and GitHub Actions workflow are included.
 - Latest Supabase advisor run: no critical security findings and no performance warnings. This is not a substitute for end-to-end user testing.
 - No FX rates or bids have been inserted. Payments, checkout and payment webhooks remain intentionally deferred.
+
+
+## Latest release verification
+- Main commit 30ee488270c66be8bd9c4b887e43d1887fb1dd5e passed the GitHub Actions static-site quality workflow.
+- Render static-site deployment for that commit is live at https://aurevant.onrender.com.
+- Browser-level production smoke testing, admin provisioning and advertiser end-to-end tests remain release tasks.
+- Supabase latest advisor run reports no issues; auction remains prelaunch with no FX rates and no accepted bids.
