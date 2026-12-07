@@ -1,0 +1,46 @@
+/* AUREVANT Universal Design System
+   Shared visual language for every public page. */
+:root{
+  color-scheme:dark;
+  --av-bg:#090a0c;--av-surface:#121315;--av-surface-raised:#191a1d;
+  --av-line:#302d27;--av-gold:#c9a96e;--av-gold-light:#ead8ad;
+  --av-ivory:#f3efe6;--av-muted:#aaa398;--av-radius:5px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:92px;background:var(--av-bg)}
+body{background:radial-gradient(ellipse at 50% -18%,#30251655 0,transparent 44%),var(--av-bg);color:var(--av-ivory);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+::selection{background:var(--av-gold);color:#101010}
+a{transition:color .2s ease,border-color .2s ease,background .2s ease}
+header{min-height:72px;background:#090a0ceF;border-bottom:1px solid #ffffff16;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 8px 28px #0003}
+.logo{font-family:Georgia,"Times New Roman",serif!important;font-weight:700;letter-spacing:.25em;color:var(--av-ivory)}
+.logo span,.gold{color:var(--av-gold)}
+nav a{transition:color .2s ease}
+nav a:hover,footer a:hover{color:var(--av-gold-light)}
+.hero{position:relative;isolation:isolate;background:radial-gradient(ellipse at 78% 12%,#8060332b 0,transparent 42%),linear-gradient(180deg,#17130e66,transparent 80%)}
+.eyebrow{color:var(--av-gold);font-weight:600;letter-spacing:.22em}
+h1,h2,h3{text-wrap:balance}
+h1,h2,.slot,.rank-title,.card h3,.info h3,.band h3,.company-band h3{font-family:Georgia,"Times New Roman",serif}
+h1{letter-spacing:-.04em}
+.lead,.intro{color:#c9c2b6;line-height:1.8}
+.panel,.card,.featured,.rank-panel,.info,.directory,.spot-card,.table,.activity-item{border-color:var(--av-line);box-shadow:0 12px 34px #0002}
+.card,.panel,.spot-card,.activity-item{background:linear-gradient(145deg,#1a1a1b,#111214)}
+.card,.spot-card,.activity-item{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+@media(hover:hover){.card:hover,.spot-card:hover,.activity-item:hover{transform:translateY(-3px);border-color:#806a43;box-shadow:0 18px 42px #0005}}
+.btn,.outline,.button{border-radius:2px;transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.btn.primary{background:linear-gradient(115deg,#b18b50,#e4cb91 52%,#b18b50);border-color:#d8bd84;color:#17130d;font-weight:700}
+.btn.primary:hover,.outline:hover{box-shadow:0 7px 24px #c9a96e26;transform:translateY(-1px)}
+.outline,.btn:not(.primary){border-color:#806a43;color:var(--av-gold-light)}
+.pill,.tag{border-radius:2px}
+input,select,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--av-gold-light);outline-offset:4px}
+footer{background:#08090a;border-top:1px solid #ffffff16;color:#898378}
+footer a{color:var(--av-gold)}
+.note,.disclaimer{border-left:2px solid var(--av-gold);background:#17140f;color:#d1c3a4}
+@media(max-width:760px){
+ header{min-height:64px}
+ nav{scrollbar-width:none}
+ nav::-webkit-scrollbar{display:none}
+ .hero{background:radial-gradient(ellipse at 70% 0%,#80603326 0,transparent 48%)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
