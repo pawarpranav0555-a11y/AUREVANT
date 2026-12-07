@@ -110,6 +110,48 @@ footer a{color:var(--gold)}
 @media(hover:hover){.gold-winner{transition:transform .45s ease,border-color .45s ease}.gold-winner:hover{transform:translateY(-3px);box-shadow:0 20px 54px #0009,0 0 34px #c9a96e24}}
 @media(prefers-reduced-motion:reduce){.gold-winner,.gold-winner:after{animation:none}.gold-winner{transition:none}}
 
+
+/* AUREVANT Obsidian Crown: ultra-premium #1 signature */
+.gold-winner{
+  min-height:190px;padding:24px 22px 22px;
+  border:1px solid transparent;
+  background:
+    radial-gradient(ellipse at 50% 0%,#b18a4930 0%,transparent 58%),
+    linear-gradient(145deg,#211b12 0%,#15130f 42%,#0c0c0d 100%) padding-box,
+    linear-gradient(118deg,#6e5128 0%,#d8bd7b 18%,#fff0bd 31%,#9a783f 49%,#ead49a 68%,#73562d 88%,#b18b4d 100%) border-box;
+  box-shadow:0 18px 54px #0009,0 0 34px #c9a96e20,inset 0 1px #fff2ce35,inset 0 -22px 42px #0005;
+  animation:crownAura 7s ease-in-out infinite;
+}
+.gold-winner:before{
+  content:"✦  AUREVANT  ·  GLOBAL NO. 01  ·  ✦";
+  color:#f0dfb7;border:1px solid #c5a56866;background:linear-gradient(90deg,#b18a4914,#f2dfae20,#b18a4914);
+  box-shadow:inset 0 1px #fff2ce20,0 2px 12px #0005;
+  padding:7px 12px;margin-bottom:13px;
+  font:500 8px/1.2 Arial,sans-serif;letter-spacing:.24em;
+}
+.gold-winner:after{
+  z-index:0;inset:-60% auto -60% -80%;width:48%;
+  background:linear-gradient(90deg,transparent,#fff4d64a 48%,#d7b56a22 56%,transparent);
+  filter:blur(1px);transform:skewX(-22deg);
+  animation:crownGlint 9s cubic-bezier(.4,0,.2,1) infinite;
+}
+.gold-winner>*{position:relative;z-index:1}
+.gold-winner .rank{
+  font:italic 52px/.95 Georgia,serif;letter-spacing:-.09em;
+  background:linear-gradient(115deg,#9a783f 0%,#f8e7b6 28%,#c6a35e 52%,#fff0c4 72%,#a27e42 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 7px 24px #d5b36b24;
+}
+.gold-winner h3{font:400 23px/1.15 Georgia,serif;letter-spacing:.015em;color:#f5eddb}
+.gold-winner p{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#c8b58e}
+@keyframes crownAura{
+  0%,100%{box-shadow:0 18px 54px #0009,0 0 22px #c9a96e12,inset 0 1px #fff2ce25,inset 0 -22px 42px #0005}
+  50%{box-shadow:0 20px 60px #000b,0 0 42px #d7b56a30,inset 0 1px #fff2ce55,inset 0 -22px 42px #0005}
+}
+@keyframes crownGlint{0%,62%{left:-80%}90%,100%{left:145%}}
+@media(hover:hover){.gold-winner:hover{transform:translateY(-4px) scale(1.008);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s ease;box-shadow:0 24px 70px #000c,0 0 48px #d7b56a35,inset 0 1px #fff2ce66}}
+@media(prefers-reduced-motion:reduce){.gold-winner,.gold-winner:after{animation:none}.gold-winner:hover{transform:none}}
+
 </style>
 </head>
 <body>
