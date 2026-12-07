@@ -1,4 +1,4 @@
-# BRANDSTAGE
+# AUREVANT
 
 **Tagline:** The Global Stage for Brands.  
 **Product:** Global Brand Advertising Auction and verified advertiser discovery platform.  
