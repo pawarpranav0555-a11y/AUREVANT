@@ -14,11 +14,10 @@
 
 ## Auction configuration
 - Opening bid: USD equivalent of INR 10,000, using a documented, fixed/versioned USD-INR reference rate at launch. Do not assume INR 10,000 equals USD 10,000.
-- Minimum increment, calculated in INR equivalent:
-  - Current bid below INR 50,000: INR 3,786
-  - INR 50,000 to below INR 100,000: INR 8,786
-  - INR 100,000 and above: INR 15,786
-- A bid must equal the exact next valid increment.
+- First accepted bid: exactly ₹10,000.
+- Every later bid must be at least ₹1 (100 paise) higher than the current highest accepted INR bid. Any larger amount is allowed; there are no fixed increments or tiers.
+- The highest valid bid ranks #1 immediately after atomic server acceptance.
+- Bids are recorded commitments in the auction ledger, not payments. The winning advertiser's campaign payment is a separate transaction.
 - Store canonical USD values and the FX source, rate, and timestamp used for each displayed conversion.
 - Campaign duration, auction closing rules, payment deadline, cancellation, and refund policies remain admin-configurable and must be finalized before launch. Do not invent these policies.
 
