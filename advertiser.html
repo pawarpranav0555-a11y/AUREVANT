@@ -27,8 +27,10 @@
 <p class="muted" id="forgotWrap"><a href="#" id="forgotPassword">Forgot your password?</a></p>
 <p class="muted" id="authHint">Use an email address you can verify. Email confirmation may be required before sign-in.</p>
 </form>
+<form id="resetForm" class="hidden" aria-label="Set a new password"><div class="field"><label for="newPassword">New password</label><input id="newPassword" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></div><button class="primary" type="submit">Update password</button></form>
 <div id="brandSection" class="hidden">
 <div class="notice" id="authSuccess" style="display:block">Account authenticated. Submit your brand details below for manual verification.</div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0"><h2 style="font:400 22px Georgia,serif;margin:0">Your brand portfolio</h2><button class="secondary" id="signOutButton" type="button">Sign out</button></div><div id="brandPortfolio" class="muted" aria-live="polite">Loading your brands…</div>
 <form id="brandForm">
 <div class="grid">
 <div class="field full"><label for="brandName">Brand / business name *</label><input id="brandName" required minlength="2" maxlength="100"></div>
