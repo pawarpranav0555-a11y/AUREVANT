@@ -33,3 +33,4 @@ Supabase supplies `SUPABASE_URL`, `SUPABASE_ANON_KEY`/publishable key, and `SUPA
 - Verify the three Cashfree secrets were saved in Supabase. Tooling cannot read secret values or reliably confirm their presence.
 - Before any real transaction, test sandbox success, failed, pending, duplicate event, invalid signature, wrong amount, wrong order, and delayed webhook. Then obtain explicit Cashfree production approval and configure separate production credentials.
 - Never treat a browser redirect as proof of payment. Public brand/payment listings must derive only from server-verified successful and non-refunded payments.
+\n\n## Administrator reconciliation\nThe admin console includes a read-only payment ledger backed by `admin_list_payment_records()`. Access is restricted by the trusted `app_metadata.role=admin` claim. Cashfree settlement-to-bank status must still be reconciled in the merchant dashboard.\n
