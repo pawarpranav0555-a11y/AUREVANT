@@ -20,7 +20,7 @@
 ## Product invariants
 - One global auction.
 - USD is the canonical ledger currency; INR is a display/validation equivalent using a versioned FX reference.
-- Opening bid: USD equivalent of INR 10,000.
+- Opening bid: INR 10,000.
 - First bid: exactly ₹10,000. Every later bid must be at least ₹1 above the current highest accepted INR bid. No fixed increments or tiers.
 - No per-bid fee. A bid is not a payment.
 - Current bids and verified payments must always be shown separately.
@@ -34,7 +34,7 @@
 4. Finalize campaign duration, auction close rules, payment deadline, cancellation and refund terms.
 5. Complete legal-entity, tax, privacy, advertising and cross-border legal review.
 6. Obtain payment-provider merchant approval; implement hosted checkout and verified signed webhooks.
-7. Run security, concurrency, FX-boundary, idempotency, refund and load tests before production launch.
+7. Run security, concurrency, idempotency, refund and load tests before production launch.
 
 Do not accept real bids or payments until the above gates are satisfied.
 
@@ -65,15 +65,15 @@ Do not accept real bids or payments until the above gates are satisfied.
 
 
 ## Admin operations and launch controls (7 December 2026)
-- Admin Console includes brand moderation, campaign brief review, audit history, FX snapshot entry, launch/active FX selection, auction status controls and bid voiding.
+- Admin Console includes brand moderation, campaign brief review, audit history, auction status controls and bid voiding.
 - Production Supabase migrations aurevant_admin_operations_controls and aurevant_rls_policy_performance are applied and stored in supabase/migrations/.
 - Admin RPCs use invoker security, trusted app_metadata.role=admin, and are not executable by anon. Client execution of submit_auction_bid remains disabled.
-- Live auction transition is blocked in the admin console. Auction remains prelaunch until a real FX reference, owner configuration and independent security review are complete.
+- Live auction transition is blocked in the admin console. Auction remains prelaunch until owner configuration and independent security review are complete.
 - Advertiser portal includes a brand portfolio view, campaign workspace entry and password recovery update flow.
 - Legal & Trust Centre links draft policies and identifies missing operator/legal details.
 - A dependency-free static-site checker and GitHub Actions workflow are included.
 - Latest Supabase advisor run: no critical security findings and no performance warnings. This is not a substitute for end-to-end user testing.
-- No FX rates or bids have been inserted. Payments, checkout and payment webhooks remain intentionally deferred.
+- No bids have been inserted. Payments, checkout and payment webhooks remain intentionally deferred.
 
 
 ## Latest release verification
