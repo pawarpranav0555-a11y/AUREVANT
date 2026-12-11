@@ -16,7 +16,7 @@
 <header><a class="logo" href="index.html">AUREVANT</a><nav><a href="advertiser.html">Advertiser Portal</a> · <a href="platform.html">Platform</a></nav></header>
 <main>
 <div class="eyebrow">Advertiser tools / Workspace</div><h1>Campaign planning, <span style="color:var(--gold);font-style:italic">in one place.</span></h1>
-<p class="lead">Create and manage campaign briefs for brands you own. This workspace saves planning records only. It does not publish campaigns, place bids, or collect payments.</p>
+<p class="lead">Create and manage campaign briefs for brands you own. Confirmed auction winners can pay their exact INR winning bid securely through Cashfree from this workspace.</p>
 <section class="panel auth" id="authPanel"><h2 style="font:400 25px Georgia,serif">Sign in to your advertiser account</h2><p class="muted">Use the account created in the AUREVANT Advertiser Portal.</p><form id="authForm"><div class="field"><label for="email">Email</label><input id="email" type="email" required autocomplete="email"></div><div class="field"><label for="password">Password</label><input id="password" type="password" required autocomplete="current-password"></div><button class="btn primary" id="authButton">Sign in</button></form><p class="muted">New to AUREVANT? <a href="advertiser.html">Create an advertiser account</a>.</p></section>
 <section id="workspace" class="hidden">
 <div class="row"><div><div class="eyebrow">Your workspace</div><h2 style="font:400 28px Georgia,serif;margin:5px 0">Campaign briefs</h2><p class="muted" id="signedInAs"></p></div><button class="btn" id="signOut">Sign out</button></div>
@@ -32,7 +32,7 @@
 <div class="notice" id="statusMessage" role="status" aria-live="polite"></div></div>
 <div class="panel"><div class="row"><div><h2 style="font:400 24px Georgia,serif;margin:0">Saved briefs</h2><p class="muted">Only briefs created by your signed-in account are shown.</p></div><button class="btn" id="refresh">Refresh</button></div><div id="briefList"><p class="muted">Loading…</p></div></div>
 <div class="panel" id="paymentPanel"><div class="row"><div><h2 style="font:400 24px Georgia,serif;margin:0">Winning campaign payment</h2><p class="muted">Only a confirmed auction winner can pay. The exact INR winning bid is charged once, after server validation.</p></div><span class="tag">Cashfree · INR</span></div><div id="payableCampaigns"><p class="muted">Checking confirmed winning campaigns…</p></div><div class="notice" id="paymentMessage" role="status" aria-live="polite"></div></div>
-<div class="footnote">A submitted brief is not a live advertising campaign, an accepted auction bid, an order, or a payment obligation. Campaign activation and payment workflows are intentionally not enabled.</div>
+<div class="footnote">A submitted brief is not a live advertising campaign or an accepted auction bid. Cashfree checkout is available only for a campaign whose winning bid has been confirmed by AUREVANT.</div>
 </section>
 </main><footer>© 2026 AUREVANT · The Global Stage for Brands</footer>
 <script>
