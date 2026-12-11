@@ -5,7 +5,7 @@
 **Positioning:** Premium global advertising auction and verified advertiser directory.
 
 ## Product principles
-- One global auction ledger. USD is the canonical ledger currency; visitors may view localized INR equivalents.
+- One global auction. INR is the sole bidding, ranking and domestic settlement currency for the India-first launch.
 - No fabricated brands, bids, traffic, testimonials, rankings, payments, or revenue. Empty states must remain honest.
 - A bid is not a payment and placing a bid does not charge the bidder.
 - Highest valid bid ranks first. Each new valid leader moves prior leaders down.
@@ -13,12 +13,12 @@
 - Distinguish current auction bids from verified amounts actually paid.
 
 ## Auction configuration
-- Opening bid: USD equivalent of INR 10,000, using a documented, fixed/versioned USD-INR reference rate at launch. Do not assume INR 10,000 equals USD 10,000.
+- Opening bid: INR 10,000. No fixed USD/INR rate or USD ledger is used.. International payments and currency conversion are deferred.
 - First accepted bid: exactly ₹10,000.
 - Every later bid must be at least ₹1 (100 paise) higher than the current highest accepted INR bid. Any larger amount is allowed; there are no fixed increments or tiers.
 - The highest valid bid ranks #1 immediately after atomic server acceptance.
 - Bids are recorded commitments in the auction ledger, not payments. The winning advertiser's campaign payment is a separate transaction.
-- Store canonical USD values and the FX source, rate, and timestamp used for each displayed conversion.
+- Store the authoritative INR bid and payment amounts. Do not store or display a derived USD amount.
 - Campaign duration, auction closing rules, payment deadline, cancellation, and refund policies remain admin-configurable and must be finalized before launch. Do not invent these policies.
 
 ## Public surfaces
