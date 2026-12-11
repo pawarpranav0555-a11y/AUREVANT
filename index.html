@@ -183,12 +183,12 @@ html{scroll-padding-top:82px}
 </head>
 <body>
 <header><a class="logo" href="/" aria-label="AUREVANT home">AUREVANT</a><nav><a href="#auction">Auction</a><a href="#brands">Brands</a><a href="#directory">Directory</a><a href="categories.html">Categories</a><a href="how-it-works.html">How It Works</a><a href="rules.html">Rules</a><a href="faq.html">FAQ</a><a href="advertiser.html">Advertise</a><a href="campaign-workspace.html">Workspace</a><a href="platform.html">AI Studio</a></nav></header>
-<div class="hero"><div class="wrap"><div class="eyebrow">The global stage for ambitious brands</div><h1>Own the <span class="gold">Spotlight.</span></h1><div class="hero-row"><p class="intro">One global advertising slot auction. One worldwide stage. Every participating brand earns a place in the record.</p><div class="hero-note">ONE GLOBAL AUCTION<br>USD LEDGER · INR DISPLAY<br>BUILT FOR AMBITIOUS BRANDS.</div></div></div></div>
+<div class="hero"><div class="wrap"><div class="eyebrow">The global stage for ambitious brands</div><h1>Own the <span class="gold">Spotlight.</span></h1><div class="hero-row"><p class="intro">One global advertising slot auction. One worldwide stage. Every participating brand earns a place in the record.</p><div class="hero-note">ONE GLOBAL AUCTION<br>INR BIDDING · INR PAYMENTS<br>BUILT FOR AMBITIOUS BRANDS.</div></div></div></div>
 <main class="wrap">
 <section id="auction">
 <div class="auction-top"><div><div class="eyebrow">01 / Global advertising slot auction</div><h2>Claim the leading position.</h2><div class="sub">A single worldwide leaderboard, updated from verified bids.</div></div><div class="sub">STATUS: <span style="color:var(--gold)">PRE-LAUNCH</span></div></div>
 <div class="layout">
-<div class="panel featured"><div class="feature-head"><span class="live">Global position #1</span><span class="pill">The spotlight</span></div><div class="slot">Claim <span class="gold">#1</span></div><div class="sub">OPENING BID · INR DISPLAY EQUIVALENT</div><div class="slot price">₹10,000</div><div class="empty">Opening reference only. The USD ledger amount will be fixed using the published launch FX rate.</div><div class="feature-foot"><div><div class="eyebrow">Current leader</div><div class="empty">Awaiting the first verified bid</div></div><button class="outline" type="button" disabled>Bidding opens at launch</button></div></div>
+<div class="panel featured"><div class="feature-head"><span class="live">Global position #1</span><span class="pill">The spotlight</span></div><div class="slot">Claim <span class="gold">#1</span></div><div class="sub">OPENING BID · INR DISPLAY EQUIVALENT</div><div class="slot price">₹10,000</div><div class="empty">Opening bid: ₹10,000. All bids and domestic winner payments are in INR. No fixed exchange rate is used.</div><div class="feature-foot"><div><div class="eyebrow">Current leader</div><div class="empty">Awaiting the first verified bid</div></div><button class="outline" type="button" disabled>Bidding opens at launch</button></div></div>
 <aside class="panel rank-panel"><div class="eyebrow">Live global ranking</div><div class="rank-title">Every position counts.</div><div class="sub">ALL VALID PARTICIPATING BRANDS</div><div class="rank-empty" style="margin-top:20px">The live ranking will list every participating brand, not only the top positions. No verified bids yet.</div><div class="rate-list"><div class="rate"><span>Opening bid</span><strong>₹10,000*</strong></div><div class="rate"><span>Bid fee</span><strong>₹0</strong></div><div class="rate"><span>Ranking</span><strong>Global</strong></div></div></aside>
 </div>
 </section>
@@ -231,7 +231,7 @@ const SUPABASE_URL='https://btbavrsqpsaljarwkxem.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_T_MUHqBqn3gMZw-P4pM6pw_bdHRAu-H';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const moneyINR=paise=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(Number(paise||0)/100);
-const moneyUSD=cents=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(Number(cents||0)/100);
+
 const safe=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;el.textContent=txt??'';return el};
 let ranking=[],directory=[];
 function addOption(select,value){if(!value)return;const o=document.createElement('option');o.value=value;o.textContent=value;select.append(o)}
@@ -249,7 +249,7 @@ function renderDirectory(){
  const rows=directory.filter(b=>(!q||[b.brand_name,b.brand_id].some(x=>String(x||'').toLowerCase().includes(q)))&&(!cat||b.category===cat)&&(!country||b.country_code===country));
  if(!rows.length){host.className='table-empty';host.textContent=directory.length?'No brands match these filters.':'No verified paid advertisers yet. Every eligible brand will appear here.';return}
  host.className='directory-list';
- rows.forEach(b=>{const row=document.createElement('div');row.className='table-head';row.style.gridTemplateColumns='1fr 150px 130px 130px';row.style.borderBottom='1px solid var(--line)';row.append(safe('span','',b.brand_name),safe('span','',moneyUSD(b.total_paid_usd_cents)),safe('span','',String(b.verified_payment_count)+' verified payments'),safe('span','',b.last_verified_payment_at?new Date(b.last_verified_payment_at).toLocaleDateString():'Verified'));host.append(row)});
+ rows.forEach(b=>{const row=document.createElement('div');row.className='table-head';row.style.gridTemplateColumns='1fr 150px 130px 130px';row.style.borderBottom='1px solid var(--line)';row.append(safe('span','',b.brand_name),safe('span','',moneyINR(b.total_paid_inr_paise)),safe('span','',String(b.verified_payment_count)+' verified payments'),safe('span','',b.last_verified_payment_at?new Date(b.last_verified_payment_at).toLocaleDateString():'Verified'));host.append(row)});
 }
 async function loadPublicData(){
  const statusEl=document.querySelector('#auction .auction-top .sub');
@@ -258,7 +258,7 @@ async function loadPublicData(){
   const [a,b,d,e]=await Promise.all([
    db.from('public_auction_status').select('id,slug,title,status,opening_bid_inr_paise').eq('slug','global-advertising-auction').maybeSingle(),
    db.from('brand_current_bids').select('auction_id,brand_id,brand_name,category,country_code,bid_id,amount_usd_cents,display_amount_inr_paise,accepted_at,global_rank').order('global_rank',{ascending:true}),
-   db.from('lifetime_verified_paid').select('brand_id,brand_name,category,country_code,total_paid_usd_cents,verified_payment_count,last_verified_payment_at').order('last_verified_payment_at',{ascending:false}),
+   db.from('lifetime_verified_paid').select('brand_id,brand_name,category,country_code,total_paid_inr_paise,verified_payment_count,last_verified_payment_at').order('last_verified_payment_at',{ascending:false}),
    db.from('public_activity_feed').select('id,event_type,public_summary,occurred_at,brand_name,category,country_code').order('occurred_at',{ascending:false}).limit(6)
   ]);
   for(const x of [a,b,d,e])if(x.error)throw x.error;
