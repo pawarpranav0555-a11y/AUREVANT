@@ -29,21 +29,21 @@ This checklist is an operational release gate. A checkbox means code or configur
 - [ ] Obtain qualified legal review for India and cross-border advertising, tax/GST, privacy/DPDP, consumer protection, IP, sanctions, FEMA/export and grievance obligations.
 
 ## Required end-to-end verification before live use
-- [x] GitHub Actions static-site workflow passed on main commit 30ee488270c66be8bd9c4b887e43d1887fb1dd5e.
+- [x] GitHub Actions static-site workflow passed on main commit 2e02703616155812e0c49163bd4fdbddbae13fd1.
 - [ ] Test administrator sign-in with the provisioned account, role denial for ordinary accounts and sign-out/session expiry.
 - [ ] Test advertiser signup, email confirmation, sign-in, password reset, brand submission, status visibility and ownership isolation.
 - [ ] Test brand moderation states and campaign brief review actions; verify each action appears in the audit log.
-- [ ] Test bid validation, INR amount integrity, concurrent submissions and idempotency.ration lock after accepted bids.
+- [ ] Test bid validation, INR amount integrity, concurrent submissions and idempotency; live bid RPC remains disabled until these tests pass.
 - [ ] Test auction status transitions and ensure live is rejected.
 - [ ] Test bid voiding, ranking recomputation and audit history using controlled test records only.
 - [ ] Independently review public views, grants, RLS, RPC execution rights and database backups.
 - [ ] Test mobile and desktop layouts, keyboard navigation, screen-reader labels, contrast, reduced motion and common browsers.
 - [ ] Run performance, uptime, monitoring, backup restore and incident-response drills.
-- [x] Render deployment for main commit 30ee488270c66be8bd9c4b887e43d1887fb1dd5e is live.
+- [x] Latest Render deployment currently verified is commit 11aac44487503ef53d7875afbb09e1109bff2e1f; newer main commits are pending Render deployment.
 - [ ] Browser-level smoke-test all public pages on production.
 
 ## Intentionally disabled / deferred
-- [x] Payment gateway, checkout, UPI/cards, payment webhooks, refunds and reconciliation remain out of scope until merchant/provider permission and legal approval.
+- [x] Cashfree integration code and reconciliation foundations are deployed; live checkout remains gated until merchant approval, sandbox verification, refunds and legal approval. International payments are deferred.
 - [x] Auction live activation is blocked in the Admin Console.
 - [x] submit_auction_bid is not executable by anon or authenticated client roles pending the separate bid-security release gate.
 - [ ] Enable live bid RPC only after independent security/concurrency review and explicit owner release.
@@ -58,4 +58,4 @@ This checklist is an operational release gate. A checkbox means code or configur
 - Performance warnings: none in latest Supabase issues run.
 - Data API grants: public read views can use RLS-protected base tables; anon cannot access campaign briefs/admin audit log or execute write operations.
 - Admin access: not provisioned/verified in this task.
-- Latest source is merged to main and the matching Render deployment is live. Browser-level smoke testing and account-level end-to-end tests remain.
+- Latest source is committed to main; Render deployment of newer commits is still pending. Browser-level smoke testing and account-level end-to-end tests remain.
