@@ -1,7 +1,7 @@
 # Cashfree sandbox integration handoff
 
 ## Deployed Supabase Edge Functions
-- `cashfree-create-order` (JWT required): accepts only a campaign_id, authenticates the advertiser, checks membership and the campaign's winning bid, then creates an INR Cashfree order for the exact winning bid amount.
+- `cashfree-create-order` (JWT required): accepts a campaign_id and 10-digit Indian checkout mobile, authenticates the advertiser, checks membership and the campaign's winning bid, then creates an INR Cashfree order for the exact winning bid amount.
 - `cashfree-webhook` (public endpoint, HMAC signature required): verifies Cashfree's signature over timestamp + raw body, records webhook events idempotently, and processes payment status.
 - `cashfree-payment-status` (JWT required): lets the authenticated winning brand reconcile an order directly against Cashfree's server-side payments API; it does not trust the browser redirect.
 
@@ -25,9 +25,9 @@ Supabase supplies `SUPABASE_URL`, `SUPABASE_ANON_KEY`/publishable key, and `SUPA
 - `confirm_cashfree_winner_payment`: service-role-only transaction that verifies exact INR amount against the winning bid, marks payment succeeded, activates the awaiting-payment campaign, and writes a verified activity event.
 
 ## Important release limits
-- The functions are deployed, but this is not a complete public checkout launch.
+- The functions are deployed, but the public auction remains pre-launch. Domestic checkout is limited to Cashfree methods enabled for this merchant profile; international payments are deferred.
 - A campaign must already be in `awaiting_payment` with a valid `winning_bid_id`. Current advertiser workspace and auction launch gates do not yet create this state through a complete live auction close flow.
-- The advertiser checkout initiation UI is not yet connected to `cashfree-create-order`.
+- The advertiser workspace has a Cashfree winner-checkout panel for confirmed winning campaigns and requests the mobile number needed for Cashfree checkout.
 - Notification outbox exists, but email/SMS delivery worker and destinations are not configured.
 - Cashfree webhook URL still needs to be registered by the merchant in the Cashfree Test Dashboard.
 - Verify the three Cashfree secrets were saved in Supabase. Tooling cannot read secret values or reliably confirm their presence.
