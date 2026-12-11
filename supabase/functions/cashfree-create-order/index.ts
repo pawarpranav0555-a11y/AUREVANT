@@ -1,0 +1,43 @@
+import "jsr:@supabase/functions-js/edge-runtime.d.ts";
+import { createClient } from "npm:@supabase/supabase-js@2";
+const cors={"Access-Control-Allow-Origin":"https://aurevant.onrender.com","Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS","Content-Type":"application/json"};
+const json=(status:number,body:Record<string,unknown>)=>new Response(JSON.stringify(body),{status,headers:cors});
+Deno.serve(async(req:Request)=>{
+ if(req.method==="OPTIONS")return new Response("ok",{headers:cors});
+ if(req.method!=="POST")return json(405,{error:"Method not allowed"});
+ const url=Deno.env.get("SUPABASE_URL")!,anon=Deno.env.get("SUPABASE_ANON_KEY")??Deno.env.get("SUPABASE_PUBLISHABLE_KEY")!,service=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+ const clientId=Deno.env.get("CASHFREE_CLIENT_ID"),clientSecret=Deno.env.get("CASHFREE_CLIENT_SECRET"),env=(Deno.env.get("CASHFREE_ENV")??"sandbox").toLowerCase(),version=Deno.env.get("CASHFREE_API_VERSION")??"2025-01-01";
+ if(!url||!anon||!service||!clientId||!clientSecret)return json(503,{error:"Payment service is not configured. Verify Supabase function secrets."});
+ if(env!=="sandbox"&&env!=="production")return json(503,{error:"Invalid Cashfree environment."});
+ const authHeader=req.headers.get("Authorization")??"",token=authHeader.replace(/^Bearer\s+/i,"");
+ if(!token||token===authHeader)return json(401,{error:"Sign in required."});
+ let body:{campaign_id?:string;customer_phone?:string};try{body=await req.json()}catch{return json(400,{error:"Invalid JSON."})}
+ if(!body.campaign_id||!/^[0-9a-f-]{36}$/i.test(body.campaign_id))return json(400,{error:"Valid campaign_id required."});
+ const suppliedPhone=String(body.customer_phone??"").replace(/\D/g,"");
+ const auth=createClient(url,anon,{auth:{persistSession:false},global:{headers:{Authorization:`Bearer ${token}`}}});
+ const {data:authData,error:authError}=await auth.auth.getUser(token);
+ if(authError||!authData.user)return json(401,{error:"Invalid session."});
+ const user=authData.user,db=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
+ const {data:c,error:ce}=await db.from("campaigns").select("id,auction_id,brand_id,winning_bid_id,campaign_status,winning_bid:bids!campaigns_winning_bid_id_fkey(id,display_amount_inr_paise,status,brand_id,auction_id)").eq("id",body.campaign_id).maybeSingle();
+ if(ce||!c)return json(404,{error:"Campaign not found."});
+ const bid=c.winning_bid;
+ if(c.campaign_status!=="awaiting_payment"||!c.winning_bid_id||!bid||bid.id!==c.winning_bid_id||bid.status!=="accepted"||bid.brand_id!==c.brand_id||bid.auction_id!==c.auction_id)return json(409,{error:"Campaign has no valid confirmed winning bid awaiting payment."});
+ const {data:member}=await db.from("advertiser_members").select("brand_id").eq("brand_id",c.brand_id).eq("user_id",user.id).maybeSingle();
+ if(!member)return json(403,{error:"Not authorized for this winning brand."});
+ const email=user.email??"",phone=suppliedPhone.length===10?suppliedPhone:String(user.phone??user.user_metadata?.phone??"").replace(/\D/g,"").slice(-10);
+ if(!email||phone.length!==10)return json(422,{error:"A valid 10-digit Indian mobile number and account email are required."});
+ const {data:old}=await db.from("payments").select("id,provider_order_id,provider_session_id,payment_status,charged_amount_minor").eq("campaign_id",c.id).eq("provider","cashfree").in("payment_status",["created","pending"]).maybeSingle();
+ if(old?.provider_session_id&&old.charged_amount_minor===bid.display_amount_inr_paise)return json(200,{payment_session_id:old.provider_session_id,order_id:old.provider_order_id,amount_paise:old.charged_amount_minor,reused:true});
+ if(old)return json(409,{error:"An existing order is awaiting reconciliation; no duplicate order was created."});
+ const paise=Number(bid.display_amount_inr_paise);
+ if(!Number.isSafeInteger(paise)||paise<1000000)return json(409,{error:"Winning bid amount is invalid."});
+ const orderId=`av_${crypto.randomUUID().replaceAll("-","")}`;
+ const {data:p,error:pe}=await db.from("payments").insert({campaign_id:c.id,brand_id:c.brand_id,source_bid_id:bid.id,provider:"cashfree",provider_order_id:orderId,charged_currency:"INR",charged_amount_minor:paise,payment_status:"created"}).select("id").single();
+ if(pe||!p)return json(409,{error:"Could not reserve payment order safely.",code:pe?.code??null});
+ const host=env==="production"?"https://api.cashfree.com/pg":"https://sandbox.cashfree.com/pg";
+ const cf=await fetch(host+"/orders",{method:"POST",headers:{"Content-Type":"application/json","x-client-id":clientId,"x-client-secret":clientSecret,"x-api-version":version,"x-idempotency-key":p.id},body:JSON.stringify({order_id:orderId,order_amount:Number((paise/100).toFixed(2)),order_currency:"INR",customer_details:{customer_id:user.id,customer_email:email,customer_phone:phone.slice(-10)},order_meta:{return_url:`https://aurevant.onrender.com/payment-return.html?order_id=${encodeURIComponent(orderId)}`},order_note:"AUREVANT winning bid campaign payment"})});
+ const result=await cf.json().catch(()=>({}));
+ if(!cf.ok||!result.payment_session_id){await db.from("payments").update({payment_status:"failed",updated_at:new Date().toISOString()}).eq("id",p.id);return json(502,{error:"Cashfree order creation failed.",provider_status:cf.status});}
+ await db.from("payments").update({provider_session_id:result.payment_session_id,checkout_url:result.payment_link??null,payment_status:"pending",updated_at:new Date().toISOString()}).eq("id",p.id);
+ return json(200,{payment_session_id:result.payment_session_id,order_id:orderId,amount_paise:paise,currency:"INR",environment:env});
+});
