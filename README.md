@@ -38,6 +38,15 @@
 
 Do not accept real bids or payments until the above gates are satisfied.
 
+
+## Canonical auction and winner-payment rules
+- See `docs/AUCTION_AND_WINNER_PAYMENT_RULES.md` for the authoritative product rules.
+- Opening bid: exactly ₹10,000. Every later bid must be at least ₹1 above the current highest accepted INR bid; no fixed increments or tiers.
+- Highest valid INR bid ranks first. Bidding does not charge the advertiser.
+- The auction winner's campaign payment equals the exact winning bid. No separate campaign fee is added.
+- India-first checkout charges INR for that exact winning amount. International checkout stays disabled until explicit provider approval.
+- Production database migration `202612110001_winner_bid_payment_binding` binds each payment record to the campaign's winning bid and rejects amount/currency mismatches.
+
 ## Advertiser portal
 
 - `advertiser.html` provides Supabase Auth sign-up/sign-in and authenticated brand submission.
