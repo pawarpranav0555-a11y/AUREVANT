@@ -14,12 +14,12 @@
 - Supabase schema and open-increment bid RPC migrations are applied to project `btbavrsqpsaljarwkxem`.
 - Public read models are deployed for auction status, verified live ranking, lifetime verified paid brands and genuine activity events.
 - Base tables remain closed to public client reads and writes; the public website uses read-only views only.
-- Advertiser authentication and brand onboarding are implemented. Campaign brief planning and admin moderation workflows are implemented in the app and database; the admin console remains inaccessible until an authorized project owner assigns the trusted `app_metadata.role = admin` claim to the intended administrator. Payment gateway, checkout, campaign activation and payment webhooks are intentionally not active. The bid RPC remains disabled for client roles pending final auction security review. The auction remains pre-launch and cannot accept bids.
-- The Render service is a static site. GitHub commits trigger automatic deployments.
+- Advertiser authentication and brand onboarding are implemented. Campaign brief planning and admin moderation workflows are implemented in the app and database; the admin console remains inaccessible until an authorized project owner assigns the trusted `app_metadata.role = admin` claim to the intended administrator. Cashfree order creation, signed webhook verification and server-side payment reconciliation functions are deployed, but live checkout remains gated pending merchant approval, real sandbox verification, legal completion and final operational testing. The bid RPC remains disabled for client roles pending final auction security review. The auction remains pre-launch and cannot accept bids. The public site and advertiser account / brand-submission flow may be available; bidding and paid campaign checkout remain disabled.
+- The Render service is a static site configured for automatic deployments from `main`; confirm the latest commit is live in Render before calling a source update publicly deployed.
 
 ## Product invariants
 - One global auction.
-- USD is the canonical ledger currency; INR is a display/validation equivalent using a versioned FX reference.
+- INR is the sole bidding, ranking and domestic settlement currency. International payment methods and FX conversion are deferred.
 - Opening bid: INR 10,000.
 - First bid: exactly ₹10,000. Every later bid must be at least ₹1 above the current highest accepted INR bid. No fixed increments or tiers.
 - No per-bid fee. A bid is not a payment.
@@ -28,12 +28,12 @@
 - Never fabricate brands, bids, activity, traffic, testimonials or revenue.
 
 ## Required next steps
-1. Finish security review of the public views, bid RPC and database access model.
+1. Complete independent security review of public views, bid RPC, concurrency, idempotency and database access model.
 2. Implement authentication, advertiser onboarding, brand verification, server-authoritative writes and admin RBAC.
 3. Add secure registration and moderation workflows; keep public ranking and directory read-only.
 4. Finalize campaign duration, auction close rules, payment deadline, cancellation and refund terms.
 5. Complete legal-entity, tax, privacy, advertising and cross-border legal review.
-6. Obtain payment-provider merchant approval; implement hosted checkout and verified signed webhooks.
+6. Complete Cashfree merchant approval, sandbox payment, signed webhook and settlement-to-bank verification. International methods remain deferred.
 7. Run security, concurrency, idempotency, refund and load tests before production launch.
 
 Do not accept real bids or payments until the above gates are satisfied.
