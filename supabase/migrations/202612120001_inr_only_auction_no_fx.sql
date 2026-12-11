@@ -1,10 +1,10 @@
 begin;
 
 alter table public.auctions drop constraint if exists auctions_ledger_currency_check;
-alter table public.auctions add constraint auctions_ledger_currency_check check (ledger_currency = 'INR');
-alter table public.auctions alter column ledger_currency set default 'INR';
 update public.auctions set ledger_currency='INR', opening_bid_usd_cents=null,
   active_fx_rate_id=null, launch_fx_rate_id=null;
+alter table public.auctions add constraint auctions_ledger_currency_check check (ledger_currency = 'INR');
+alter table public.auctions alter column ledger_currency set default 'INR';
 
 alter table public.bids alter column amount_usd_cents drop not null;
 alter table public.bids alter column fx_rate_id drop not null;
