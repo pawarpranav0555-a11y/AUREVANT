@@ -10,6 +10,7 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#332719 0,transparent 45%),var(--bg);color:var(--ivory);font:14px/1.65 Inter,Arial,sans-serif}a{color:var(--gold);text-decoration:none}header{padding:20px 5vw;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.logo{font:700 18px Georgia,serif;letter-spacing:.24em;color:var(--ivory)}main{width:min(1100px,92vw);margin:42px auto 80px}.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}h1{font:400 clamp(36px,6vw,58px)/1.05 Georgia,serif;margin:10px 0}.lead,.muted{color:var(--muted)}.panel{background:linear-gradient(145deg,#1b1a18,#111112);border:1px solid var(--line);padding:24px;margin:18px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:grid;gap:6px;margin-bottom:14px}.field.full{grid-column:1/-1}label{font-size:11px;color:#c9c0b1}input,select,textarea{width:100%;padding:12px;background:#0d0d0e;border:1px solid #403a30;color:var(--ivory);font:14px Arial}textarea{min-height:100px;resize:vertical}.btn{border:1px solid #806a43;background:transparent;color:var(--gold);padding:11px 16px;cursor:pointer;font:inherit}.btn.primary{background:var(--gold);color:#111}.btn:disabled{opacity:.5;cursor:not-allowed}.tabs{display:flex;gap:8px;margin:18px 0}.notice{display:none;padding:12px 14px;border:1px solid #6c5838;background:#1a1711;color:#ddc99f;margin:14px 0}.notice.error{border-color:#7b4942;background:#211514;color:#efb5aa}.hidden{display:none!important}.brief{border:1px solid var(--line);padding:16px;margin:10px 0;background:#111}.brief h3{font:400 20px Georgia,serif;margin:0 0 5px}.brief-meta{color:var(--muted);font-size:11px}.row{display:flex;justify-content:space-between;align-items:center;gap:14px}.tag{border:1px solid #665438;color:#d9c28f;padding:4px 8px;font-size:9px;text-transform:uppercase;letter-spacing:.1em}.actions{display:flex;gap:8px;flex-wrap:wrap}.auth{max-width:480px}.footnote{font-size:11px;color:var(--muted);border-left:2px solid var(--gold);padding:10px 14px;background:#17140f;margin-top:18px}footer{text-align:center;padding:24px;color:#77736b;border-top:1px solid #292725;font-size:11px}@media(max-width:620px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:18px}.row{align-items:flex-start;flex-direction:column}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script>
 </head>
 <body>
 <header><a class="logo" href="index.html">AUREVANT</a><nav><a href="advertiser.html">Advertiser Portal</a> · <a href="platform.html">Platform</a></nav></header>
@@ -30,6 +31,7 @@
 </div><div class="actions"><button class="btn primary" type="submit" data-status="draft">Save draft</button><button class="btn" type="submit" data-status="submitted_for_review">Submit for review</button></div></form>
 <div class="notice" id="statusMessage" role="status" aria-live="polite"></div></div>
 <div class="panel"><div class="row"><div><h2 style="font:400 24px Georgia,serif;margin:0">Saved briefs</h2><p class="muted">Only briefs created by your signed-in account are shown.</p></div><button class="btn" id="refresh">Refresh</button></div><div id="briefList"><p class="muted">Loading…</p></div></div>
+<div class="panel" id="paymentPanel"><div class="row"><div><h2 style="font:400 24px Georgia,serif;margin:0">Winning campaign payment</h2><p class="muted">Only a confirmed auction winner can pay. The exact INR winning bid is charged once, after server validation.</p></div><span class="tag">Cashfree · INR</span></div><div id="payableCampaigns"><p class="muted">Checking confirmed winning campaigns…</p></div><div class="notice" id="paymentMessage" role="status" aria-live="polite"></div></div>
 <div class="footnote">A submitted brief is not a live advertising campaign, an accepted auction bid, an order, or a payment obligation. Campaign activation and payment workflows are intentionally not enabled.</div>
 </section>
 </main><footer>© 2026 AUREVANT · The Global Stage for Brands</footer>
@@ -53,6 +55,37 @@ async function loadBrands(){
  for(const b of (brands||[])){const o=document.createElement('option');o.value=b.id;o.textContent=b.display_name+' · '+b.verification_status;select.appendChild(o)}
 }
 function safeText(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function loadPayableCampaigns(){
+ const host=$('payableCampaigns');host.innerHTML='<p class="muted">Checking confirmed winning campaigns…</p>';
+ const ids=[...new Set([...$('brand').options].map(o=>o.value).filter(Boolean))];
+ if(!ids.length){host.textContent='No advertiser brands are linked to this account yet.';return}
+ const {data,error}=await client.from('campaigns').select('id,brand_id,campaign_status,winning_bid:bids!campaigns_winning_bid_id_fkey(display_amount_inr_paise)').in('brand_id',ids).eq('campaign_status','awaiting_payment');
+ if(error)throw error;
+ if(!data?.length){host.innerHTML='<p class="muted">No confirmed winning campaign is awaiting payment.</p>';return}
+ host.innerHTML='';
+ for(const campaign of data){
+  const amount=Number(campaign.winning_bid?.display_amount_inr_paise||0)/100;
+  const card=document.createElement('article');card.className='brief';
+  const title=document.createElement('h3');title.textContent='Confirmed winning bid';
+  const detail=document.createElement('p');detail.className='brief-meta';detail.textContent='Exact amount due: '+new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(amount);
+  const button=document.createElement('button');button.className='btn primary';button.textContent='Pay winning bid securely';
+  button.addEventListener('click',()=>startWinnerPayment(campaign.id,button));
+  card.append(title,detail,button);host.appendChild(card);
+ }
+}
+function paymentNotice(message,error=false){const el=$('paymentMessage');el.textContent=message;el.className='notice'+(error?' error':'');el.style.display='block'}
+async function startWinnerPayment(campaignId,button){
+ button.disabled=true;
+ try{
+  const {data,error}=await client.functions.invoke('cashfree-create-order',{body:{campaign_id:campaignId}});
+  if(error)throw error;
+  if(!data?.payment_session_id||!data?.environment)throw new Error(data?.error||'Cashfree did not return a valid checkout session.');
+  if(typeof window.Cashfree!=='function')throw new Error('Cashfree checkout library did not load. Refresh and try again.');
+  const cashfree=window.Cashfree({mode:data.environment==='production'?'production':'sandbox'});
+  const result=await cashfree.checkout({paymentSessionId:data.payment_session_id,redirectTarget:'_self'});
+  if(result?.error)throw new Error(result.error.message||'Cashfree checkout could not be opened.');
+ }catch(err){paymentNotice(err.message||'Unable to start payment. No payment has been confirmed.',true);button.disabled=false}
+}
 async function loadBriefs(){
  const {data,error}=await client.from('campaign_briefs').select('id,brand_id,title,objective,target_audience,status,created_at,updated_at').order('updated_at',{ascending:false});
  if(error)throw error;
@@ -67,11 +100,11 @@ async function refresh(){
  const session=data.session;
  if(!session){$('authPanel').classList.remove('hidden');$('workspace').classList.add('hidden');return}
  currentUser=session.user;$('authPanel').classList.add('hidden');$('workspace').classList.remove('hidden');$('signedInAs').textContent=session.user.email||'Signed in';
- await loadBrands();await loadBriefs();
+ await loadBrands();await loadBriefs();await loadPayableCampaigns();
 }
 $('authForm').addEventListener('submit',async e=>{e.preventDefault();$('authButton').disabled=true;const {error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});$('authButton').disabled=false;if(error)say(error.message,true);else{try{await refresh()}catch(err){say(err.message,true)}}});
 $('signOut').addEventListener('click',async()=>{await client.auth.signOut();currentUser=null;await refresh()});
-$('refresh').addEventListener('click',async()=>{try{await loadBrands();await loadBriefs();say('Workspace refreshed.')}catch(e){say(e.message,true)}});
+$('refresh').addEventListener('click',async()=>{try{await loadBrands();await loadBriefs();await loadPayableCampaigns();say('Workspace refreshed.')}catch(e){say(e.message,true)}});
 $('briefForm').addEventListener('submit',async e=>{e.preventDefault();const status=e.submitter?.dataset.status||'draft';const payload={brand_id:$('brand').value,created_by:currentUser.id,title:$('title').value.trim(),objective:$('objective').value,target_audience:$('audience').value.trim(),key_message:$('message').value.trim(),campaign_notes:$('notes').value.trim(),status};
  if(!payload.brand_id){say('Select one of your submitted brands first.',true);return}
  const buttons=$('briefForm').querySelectorAll('button');buttons.forEach(b=>b.disabled=true);
