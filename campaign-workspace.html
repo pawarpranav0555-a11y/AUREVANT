@@ -31,8 +31,8 @@
 </div><div class="actions"><button class="btn primary" type="submit" data-status="draft">Save draft</button><button class="btn" type="submit" data-status="submitted_for_review">Submit for review</button></div></form>
 <div class="notice" id="statusMessage" role="status" aria-live="polite"></div></div>
 <div class="panel"><div class="row"><div><h2 style="font:400 24px Georgia,serif;margin:0">Saved briefs</h2><p class="muted">Only briefs created by your signed-in account are shown.</p></div><button class="btn" id="refresh">Refresh</button></div><div id="briefList"><p class="muted">Loading…</p></div></div>
-<div class="panel" id="paymentPanel"><div class="row"><div><h2 style="font:400 24px Georgia,serif;margin:0">Winning campaign payment</h2><p class="muted">Only a confirmed auction winner can pay. The exact INR winning bid is charged once, after server validation.</p></div><span class="tag">Cashfree · INR</span></div><div id="payableCampaigns"><p class="muted">Checking confirmed winning campaigns…</p></div><div class="notice" id="paymentMessage" role="status" aria-live="polite"></div></div>
-<div class="footnote">A submitted brief is not a live advertising campaign or an accepted auction bid. Cashfree checkout is available only for a campaign whose winning bid has been confirmed by AUREVANT.</div>
+<div class="panel" id="paymentPanel"><div class="row"><div><h2 style="font:400 24px Georgia,serif;margin:0">Winning campaign payment</h2><p class="muted">Only a confirmed auction winner can pay. The exact INR winning bid is charged once, after server validation. Domestic UPI, supported cards and netbanking are presented by Cashfree where enabled.</p></div><span class="tag">Cashfree · INR</span></div><div id="payableCampaigns"><p class="muted">Checking confirmed winning campaigns…</p></div><div class="notice" id="paymentMessage" role="status" aria-live="polite"></div></div>
+<div class="footnote">A submitted brief is not a live advertising campaign or an accepted auction bid. Cashfree checkout is available only for a campaign whose winning bid has been confirmed by AUREVANT. Available domestic payment methods depend on Cashfree merchant activation; international payments are deferred.</div>
 </section>
 </main><footer>© 2026 AUREVANT · The Global Stage for Brands</footer>
 <script>
@@ -68,16 +68,19 @@ async function loadPayableCampaigns(){
   const card=document.createElement('article');card.className='brief';
   const title=document.createElement('h3');title.textContent='Confirmed winning bid';
   const detail=document.createElement('p');detail.className='brief-meta';detail.textContent='Exact amount due: '+new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR'}).format(amount);
-  const button=document.createElement('button');button.className='btn primary';button.textContent='Pay winning bid securely';
-  button.addEventListener('click',()=>startWinnerPayment(campaign.id,button));
-  card.append(title,detail,button);host.appendChild(card);
+  const phoneLabel=document.createElement("label");phoneLabel.textContent="Mobile number for Cashfree checkout";phoneLabel.style.display="block";phoneLabel.style.margin="12px 0 5px";
+  const phone=document.createElement("input");phone.type="tel";phone.inputMode="numeric";phone.autocomplete="tel-national";phone.maxLength=10;phone.placeholder="10-digit Indian mobile number";phone.setAttribute("aria-label","10-digit Indian mobile number");phone.style.maxWidth="320px";
+  const button=document.createElement("button");button.className="btn primary";button.textContent="Pay winning bid securely";
+  button.addEventListener("click",()=>startWinnerPayment(campaign.id,button,phone.value));
+  card.append(title,detail,phoneLabel,phone,button);host.appendChild(card);
  }
 }
 function paymentNotice(message,error=false){const el=$('paymentMessage');el.textContent=message;el.className='notice'+(error?' error':'');el.style.display='block'}
-async function startWinnerPayment(campaignId,button){
+async function startWinnerPayment(campaignId,button,phone){
  button.disabled=true;
  try{
-  const {data,error}=await client.functions.invoke('cashfree-create-order',{body:{campaign_id:campaignId}});
+  const mobile=String(phone||"").replace(/\D/g,"");if(!/^[6-9]\d{9}$/.test(mobile))throw new Error("Enter a valid 10-digit Indian mobile number.");
+  const {data,error}=await client.functions.invoke('cashfree-create-order',{body:{campaign_id:campaignId,customer_phone:mobile}});
   if(error)throw error;
   if(!data?.payment_session_id||!data?.environment)throw new Error(data?.error||'Cashfree did not return a valid checkout session.');
   if(typeof window.Cashfree!=='function')throw new Error('Cashfree checkout library did not load. Refresh and try again.');
