@@ -10,7 +10,7 @@
 ## Non-negotiable auction invariants
 1. USD is the canonical ledger currency; INR is a display/validation equivalent using a versioned FX reference.
 2. First bid is exactly ₹10,000; every later bid must be at least ₹1 above the current highest accepted INR bid. There are no fixed increments or tiers.
-3. The highest accepted INR bid ranks #1. Store the USD ledger conversion and versioned FX snapshot for accounting/display, but use the submitted INR paise amount to validate bid ordering.
+3. The highest accepted INR bid ranks #1. Store and compare the submitted INR amount only. paise amount to validate bid ordering.
 4. A bid is not a payment. No per-bid fee.
 5. Only the server may accept bids. A database transaction must lock the auction state, compare against the highest accepted INR bid, write the bid event and commit atomically.
 6. Idempotency keys prevent duplicate bid submissions. Concurrent bid tests are mandatory.
@@ -18,13 +18,13 @@
 8. No simulated events, paid brands, bids, checkout success, traffic or revenue.
 
 ## Initial data model
-The first migration establishes auctions, FX snapshots, brands, advertiser memberships, bids, campaigns, payment records, activity events, and read models for current bids and lifetime verified payments. Base tables have RLS enabled and no client write policies. Do not expose them directly to browsers.
+The initial schema establishes auctions, brands, advertiser memberships, INR bids, campaigns, payment records, activity events, and read models for current bids and lifetime verified payments. Base tables have RLS enabled and no client write policies. Do not expose them directly to browsers.
 
 ## Still required before any live transactions
 - Supabase project creation and region selection.
 - Auth flows, email verification, advertiser ownership and admin RBAC.
 - Server-side bid RPC/API with row locking and concurrency/idempotency tests.
-- FX source selection and launch-rate approval.
+- INR-only launch configuration.
 - Admin review, brand verification, moderation and audit trail.
 - Payment provider approval, hosted checkout, signed raw-body webhook verification, server-side status checks, refund/chargeback reconciliation.
 - Final campaign duration, close rules, payment deadline, cancellation and refund policy.
