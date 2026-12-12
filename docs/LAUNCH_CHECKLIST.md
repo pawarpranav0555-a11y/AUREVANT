@@ -18,6 +18,8 @@ This checklist is an operational release gate. A checkbox means code or configur
 - [x] Shared UI theme includes responsive surfaces, focus states, subtle motion and prefers-reduced-motion handling.
 - [x] Static site validation script and GitHub Actions workflow added; latest main run passed.
 - [x] Least-privilege Data API grants applied for security-invoker views and advertiser/admin workflows; anonymous access to campaign briefs and admin audit logs revoked.
+- [x] 12 December security hardening: removed table-level anon/authenticated SELECT on payments; retained only the six aggregate columns behind verified-paid RLS and changed lifetime_verified_paid to security-invoker.
+- [x] 12 December security hardening: submit_auction_bid now checks brand verification inside the atomic transaction; anon/authenticated execution remains revoked.
 
 ## Requires owner configuration or real-world inputs
 - [ ] Project owner must provision the intended administrator account with trusted Supabase Auth app_metadata.role=admin.
@@ -49,12 +51,12 @@ This checklist is an operational release gate. A checkbox means code or configur
 - [ ] Enable live bid RPC only after independent security/concurrency review and explicit owner release.
 - [ ] Enable payment processing only after provider approval, signed webhook verification, server-side reconciliation, refunds and legal review.
 
-## Current verified production state (7 December 2026)
+## Current verified production state (12 December 2026)
 - Supabase project: AUREVANT, region ap-south-1, ACTIVE_HEALTHY.
 - Auction: prelaunch; opening INR amount is ₹10,000.
 - India-first currency: INR only. International payments are deferred.
 - Accepted bids: zero.
-- Critical security findings: none in latest Supabase issues run.
+- Security follow-up: public payment metadata access and verified-brand bid guard were hardened on 12 December. Supabase advisor still reports the intentional authenticated admin_list_payment_records SECURITY DEFINER RPC and two service-only RLS tables without policies; these remain under review.
 - Performance warnings: none in latest Supabase issues run.
 - Data API grants: public read views can use RLS-protected base tables; anon cannot access campaign briefs/admin audit log or execute write operations.
 - Admin access: not provisioned/verified in this task.
