@@ -57,7 +57,8 @@
  const $=id=>document.getElementById(id);
  const message=(text,error=false)=>{const el=$('message');el.textContent=text;el.className='notice'+(error?' error':'');el.style.display='block'};
  function setMode(next){mode=next;$('signupTab').classList.toggle('active',mode==='signup');$('loginTab').classList.toggle('active',mode==='login');$('authButton').textContent=mode==='signup'?'Create advertiser account':'Sign in';$('password').autocomplete=mode==='signup'?'new-password':'current-password';$('authHint').textContent=mode==='signup'?'Use an email address you can verify. Email confirmation may be required before sign-in.':'Sign in with your verified advertiser account.';$('message').style.display='none'}
- $('signupTab').addEventListener('click',()=>setMode('signup'));$('loginTab').addEventListener('click',()=>setMode('login'));setMode(mode);\n $('googleLogin').addEventListener('click',async()=>{
+ $('signupTab').addEventListener('click',()=>setMode('signup'));$('loginTab').addEventListener('click',()=>setMode('login'));setMode(mode);
+ $('googleLogin').addEventListener('click',async()=>{
   const button=$('googleLogin');
   if(button.disabled)return;
   button.disabled=true;
