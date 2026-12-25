@@ -45,7 +45,7 @@ function constantTimeEqual(a: string, b: string) {
 }
 
 async function markNeedsReview(
-  db: ReturnType<typeof createClient>,
+  db: any,
   eventId: string,
   error: { code?: string; message?: string },
 ) {
@@ -60,7 +60,7 @@ async function markNeedsReview(
   return updateError;
 }
 
-async function markProcessed(db: ReturnType<typeof createClient>, eventId: string) {
+async function markProcessed(db: any, eventId: string) {
   const { error } = await db
     .from("payment_webhook_events")
     .update({
@@ -137,7 +137,7 @@ Deno.serve(async (req: Request) => {
     return out(400, { error: "Missing payment fields." });
   }
 
-  const db = createClient(url, service, {
+  const db: any = createClient(url, service, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
   const payloadHash = await digest(raw);
