@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#ffffff">
 <meta name="description" content="Create your AUREVANT advertiser account and submit your brand for verification.">
 <title>Advertiser Access | AUREVANT</title>
 <link rel="stylesheet" href="aurevant-theme.css">
@@ -18,7 +18,7 @@
 <div class="eyebrow">Advertiser portal · Secure account access</div>
 <h1>Put your brand on the global stage.</h1>
 <p class="lead">Create an advertiser account, then submit your brand for review. Brand submissions remain pending until the AUREVANT team verifies ownership and details.</p>
-<div class="panel">
+<div class="panel" id="login">
 <div class="tabs"><button id="signupTab" class="active" type="button">Create account</button><button id="loginTab" type="button">Sign in</button></div>
 <form id="authForm">
 <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required maxlength="254"></div>
@@ -53,11 +53,11 @@
  const SUPABASE_URL='https://btbavrsqpsaljarwkxem.supabase.co';
  const SUPABASE_PUBLISHABLE_KEY='sb_publishable_T_MUHqBqn3gMZw-P4pM6pw_bdHRAu-H';
  const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
- let mode='signup';
+ let mode=location.hash==='#login'?'login':'signup';
  const $=id=>document.getElementById(id);
  const message=(text,error=false)=>{const el=$('message');el.textContent=text;el.className='notice'+(error?' error':'');el.style.display='block'};
  function setMode(next){mode=next;$('signupTab').classList.toggle('active',mode==='signup');$('loginTab').classList.toggle('active',mode==='login');$('authButton').textContent=mode==='signup'?'Create advertiser account':'Sign in';$('password').autocomplete=mode==='signup'?'new-password':'current-password';$('authHint').textContent=mode==='signup'?'Use an email address you can verify. Email confirmation may be required before sign-in.':'Sign in with your verified advertiser account.';$('message').style.display='none'}
- $('signupTab').addEventListener('click',()=>setMode('signup'));$('loginTab').addEventListener('click',()=>setMode('login'));
+ $('signupTab').addEventListener('click',()=>setMode('signup'));$('loginTab').addEventListener('click',()=>setMode('login'));setMode(mode);
  async function loadPortfolio(){
   const host=$('brandPortfolio');
   const {data:members,error}=await client.from('advertiser_members').select('brand_id,member_role').order('created_at',{ascending:false});
