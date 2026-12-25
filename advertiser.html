@@ -57,7 +57,29 @@
  const $=id=>document.getElementById(id);
  const message=(text,error=false)=>{const el=$('message');el.textContent=text;el.className='notice'+(error?' error':'');el.style.display='block'};
  function setMode(next){mode=next;$('signupTab').classList.toggle('active',mode==='signup');$('loginTab').classList.toggle('active',mode==='login');$('authButton').textContent=mode==='signup'?'Create advertiser account':'Sign in';$('password').autocomplete=mode==='signup'?'new-password':'current-password';$('authHint').textContent=mode==='signup'?'Use an email address you can verify. Email confirmation may be required before sign-in.':'Sign in with your verified advertiser account.';$('message').style.display='none'}
- $('signupTab').addEventListener('click',()=>setMode('signup'));$('loginTab').addEventListener('click',()=>setMode('login'));setMode(mode);\n $('googleLogin').addEventListener('click',async()=>{try{const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:window.location.origin+'/advertiser.html'}});if(error)throw error}catch(err){message(err.message||'Google sign-in is not configured yet. Use email and password for now.',true)}});
+ $('signupTab').addEventListener('click',()=>setMode('signup'));$('loginTab').addEventListener('click',()=>setMode('login'));setMode(mode);\n $('googleLogin').addEventListener('click',async()=>{
+  const button=$('googleLogin');
+  if(button.disabled)return;
+  button.disabled=true;
+  button.textContent='Connecting to Google…';
+  $('message').style.display='none';
+  try{
+   const redirectTo=new URL('/advertiser.html',window.location.origin).toString();
+   const {data,error}=await client.auth.signInWithOAuth({
+    provider:'google',
+    options:{redirectTo,skipBrowserRedirect:true,queryParams:{prompt:'select_account'}}
+   });
+   if(error)throw error;
+   if(!data?.url)throw new Error('Supabase did not return a Google sign-in URL. Google OAuth may not be enabled in the Supabase dashboard.');
+   message('Opening Google sign-in…');
+   window.location.assign(data.url);
+  }catch(err){
+   console.error('AUREVANT Google OAuth error:',err);
+   message(err?.message||'Google sign-in could not start. Please try email sign-in or contact support.',true);
+   button.disabled=false;
+   button.textContent='Continue with Google';
+  }
+ });
  async function loadPortfolio(){
   const host=$('brandPortfolio');
   const {data:members,error}=await client.from('advertiser_members').select('brand_id,member_role').order('created_at',{ascending:false});
